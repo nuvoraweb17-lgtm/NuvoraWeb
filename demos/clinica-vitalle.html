@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Clínica Vitalle · Odontologia | Demonstração NUVORA WEB</title>
+<meta name="description" content="Site demonstrativo de clínica odontológica com especialidades, corpo clínico, agendamento de consulta e perguntas frequentes. Criado pela NUVORA WEB com dados fictícios.">
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+<link rel="stylesheet" href="kit/kit.css">
+<style>
+:root{--bg:#FFFFFF;--surface:#F1F7F8;--surface-2:#E1EEF0;--ink:#0F2A33;--muted:#5B7480;--line:rgba(15,42,51,.1);--accent:#0E7C86;--on-accent:#fff;--accent-soft:rgba(14,124,134,.09);--nav-bg:rgba(255,255,255,.9);--font-h:"Manrope",system-ui,sans-serif;--h-weight:800;--h-spacing:-.03em;--radius:20px}
+.brand .brand-mark{background:linear-gradient(135deg,#19A7B0,#0E7C86);border-radius:12px}
+.hero-split .photo{border-radius:28px}
+.badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.badges span{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:var(--surface);font-size:14px;font-weight:600}
+.badges .ic{width:18px;height:18px;color:var(--accent)}
+.esp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.esp .card{display:flex;flex-direction:column;gap:10px;transition:transform .2s,box-shadow .2s}
+.esp .card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.esp .ic{width:46px;height:46px;padding:11px;border-radius:14px;background:var(--accent-soft);color:var(--accent)}
+.esp .link{margin-top:auto;align-self:flex-start}
+.team{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.doc{padding:22px;border-radius:var(--radius);background:var(--surface);text-align:center;display:grid;justify-items:center;gap:6px}
+.doc .avatar{width:76px;height:76px;font-size:22px;margin-bottom:6px}
+.book{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px;align-items:start}
+.book-card{padding:28px;border-radius:var(--radius);border:1px solid var(--line);box-shadow:0 30px 60px -36px rgba(15,42,51,.35)}
+.plans{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.plans span{padding:8px 12px;border-radius:10px;border:1px solid var(--line);font-size:14px}
+@media (max-width:980px){.team{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:820px){.esp{grid-template-columns:minmax(0,1fr)}.book{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.book-card{padding:18px}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#inicio"><span class="brand-mark"><svg class="ic" viewBox="0 0 24 24"><path d="M12 5.5c-1.5-1-3-2-5-1.5S3.5 6.5 4 9.5c.4 2.2 1.4 3.4 1.8 6 .4 2.6 1 5.5 2.7 5.5 2 0 1.6-5 3.5-5s1.5 5 3.5 5c1.7 0 2.3-2.9 2.7-5.5.4-2.6 1.4-3.8 1.8-6 .5-3-1-5-3-5.5S13.5 4.5 12 5.5Z"/></svg></span>Clínica Vitalle</a>
+    <nav class="nav-links" aria-label="Menu"><a href="#especialidades">Especialidades</a><a href="#equipe">Equipe</a><a href="#agendar">Agendar</a><a href="#duvidas">Dúvidas</a></nav>
+    <div class="nav-actions">
+      <a class="btn btn-sm cta-desk" href="#agendar">Agendar consulta</a>
+      <button class="icon-btn burger" type="button" aria-label="Abrir menu" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="inicio">
+    <div class="wrap hero-split">
+      <div>
+        <span class="kicker">Odontologia completa</span>
+        <h1 class="h1">Cuidado com o seu sorriso, do check-up ao tratamento.</h1>
+        <p class="lead">Atendimento humanizado, estrutura moderna e agendamento online. Escolha a especialidade, o profissional e o melhor horário para você.</p>
+        <div class="hero-actions"><a class="btn" href="#agendar">Agendar consulta</a><a class="btn btn-outline" href="#especialidades">Especialidades</a></div>
+        <div class="badges"><span><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Seg a sáb</span><span><svg class="ic" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>Biossegurança</span><span><svg class="ic" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Estacionamento</span></div>
+      </div>
+      <div data-img="photo-1629909613654-28e377c37b09" data-w="900" data-sizes="(max-width:820px) 100vw, 50vw" data-alt="Consultório odontológico moderno" data-eager></div>
+    </div>
+  </section>
+
+  <section class="section alt" id="especialidades">
+    <div class="wrap">
+      <div class="sec-head"><span class="kicker">Especialidades</span><h2 class="h2">Tratamentos para toda a família</h2></div>
+      <div class="esp" id="esp"></div>
+    </div>
+  </section>
+
+  <section class="section" id="equipe">
+    <div class="wrap">
+      <div class="sec-head"><span class="kicker">Corpo clínico</span><h2 class="h2">Profissionais que você pode escolher</h2><p class="lead">Nomes fictícios usados apenas nesta demonstração.</p></div>
+      <div class="team" id="team"></div>
+    </div>
+  </section>
+
+  <section class="section alt" id="agendar">
+    <div class="wrap book">
+      <div><span class="kicker">Agendamento online</span><h2 class="h2">Marque sua consulta</h2><p class="lead">A primeira consulta inclui avaliação completa e plano de tratamento.</p>
+        <div data-img="photo-1762625570087-6d98fca29531" data-w="800" data-sizes="(max-width:820px) 100vw, 40vw" data-alt="Sala de espera da clínica" style="margin-top:26px;border-radius:20px;aspect-ratio:16/10"></div>
+        <div class="label" style="margin-top:22px">Formas de atendimento</div><div class="plans"><span>Particular</span><span>Plano Odonto Essencial</span><span>Plano Sorriso Plus</span><span>Empresas parceiras</span></div></div>
+      <div class="book-card" id="booking"></div>
+    </div>
+  </section>
+
+  <section class="section" id="duvidas">
+    <div class="wrap" style="max-width:860px">
+      <div class="sec-head"><span class="kicker">Dúvidas</span><h2 class="h2">Perguntas frequentes</h2></div>
+      <div class="acc">
+        <details><summary>Quanto tempo dura a primeira consulta?</summary><p>Cerca de 40 minutos, com avaliação clínica e orientação sobre os próximos passos.</p></details>
+        <details><summary>Atendem crianças?</summary><p>Sim. A odontopediatria atende a partir do primeiro dente, em consultório preparado para os pequenos.</p></details>
+        <details><summary>Posso remarcar pelo site?</summary><p>Sim. Em um site real, o link de remarcação chega junto com a confirmação no WhatsApp.</p></details>
+        <details><summary>Quais formas de pagamento são aceitas?</summary><p>Pix, cartão de débito e crédito. Tratamentos podem ser parcelados.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div><b>Clínica Vitalle</b><p>Rua da Saúde, 210 · sala 3 (endereço fictício)</p><p>WhatsApp (00) 00000-0000</p><p style="margin-top:8px;font-size:12.5px">Responsável técnico: dados fictícios para demonstração.</p></div>
+    <div><b>Horário</b><p>Segunda a sexta, 8h às 19h<br>Sábado, 8h às 12h</p></div>
+    <div><b>Links</b><ul><li><a href="#especialidades">Especialidades</a></li><li><a href="#agendar">Agendar</a></li><li><a href="#">Como chegar</a></li></ul></div>
+    <p class="copy">© <span data-year></span> Clínica Vitalle · Marca fictícia para demonstração.</p>
+  </div>
+</footer>
+
+<script src="../assets/config.js"></script>
+<script src="kit/kit.js"></script>
+<script>
+(function () {
+  const { $, $$, esc, icon } = Kit;
+  const E = [
+    { id: "geral", name: "Clínica geral", desc: "Check-up, limpeza, restaurações e prevenção.", ic: "tooth", price: "Avaliação" },
+    { id: "orto", name: "Ortodontia", desc: "Aparelhos fixos e alinhadores transparentes.", ic: "sparkle", price: "Avaliação" },
+    { id: "implante", name: "Implantes", desc: "Reabilitação com implantes e próteses.", ic: "shield", price: "Avaliação" },
+    { id: "clareamento", name: "Clareamento", desc: "Técnicas em consultório e caseiras supervisionadas.", ic: "star", price: "Avaliação" },
+    { id: "infantil", name: "Odontopediatria", desc: "Atendimento lúdico para crianças.", ic: "heart", price: "Avaliação" },
+    { id: "endo", name: "Endodontia", desc: "Tratamento de canal com tecnologia rotatória.", ic: "tool", price: "Avaliação" }
+  ];
+  const D = [
+    { id: "d1", name: "Dra. Mariana Costa", role: "Clínica geral e clareamento", esp: ["geral", "clareamento"], g: "linear-gradient(135deg,#19A7B0,#0E7C86)" },
+    { id: "d2", name: "Dr. Felipe Andrade", role: "Implantes e prótese", esp: ["implante", "geral"], g: "linear-gradient(135deg,#5AB8E0,#2A6FA8)" },
+    { id: "d3", name: "Dra. Juliana Prado", role: "Ortodontia", esp: ["orto"], g: "linear-gradient(135deg,#9AD9C9,#3E9A85)" },
+    { id: "d4", name: "Dra. Renata Lopes", role: "Odontopediatria e endodontia", esp: ["infantil", "endo"], g: "linear-gradient(135deg,#B9C7FF,#5A6FE0)" }
+  ];
+  $("#esp").innerHTML = E.map((e) => `<article class="card">${icon(e.ic)}<h3>${esc(e.name)}</h3><p>${esc(e.desc)}</p><button class="link" type="button" data-esp="${e.id}">Agendar avaliação</button></article>`).join("");
+  $("#team").innerHTML = D.map((d) => `<div class="doc"><span class="avatar" style="--g:${d.g}">${d.name.replace(/^Dra?\. /, "").split(" ").map((w) => w[0]).join("")}</span><b>${esc(d.name)}</b><span class="muted" style="font-size:14px">${esc(d.role)}</span><button class="btn btn-sm btn-outline" type="button" data-doc="${d.id}" style="margin-top:8px">Agendar</button></div>`).join("");
+
+  const api = Kit.booking($("#booking"), {
+    serviceTitle: "Qual especialidade?", serviceWord: "Especialidade", staffTitle: "Escolha o profissional", staffWord: "Profissional",
+    services: E.map((e) => ({ id: e.id, name: e.name, desc: e.desc, price: "Primeira consulta" })),
+    staff: D, staffFilter: (p, s) => p.esp.some((x) => s.services.includes(x)),
+    slots: ["08:00", "08:40", "09:20", "10:00", "10:40", "11:20", "14:00", "14:40", "15:20", "16:00", "16:40", "17:20", "18:00"], closed: [0],
+    extraFields: [{ name: "conv", label: "Forma de atendimento", type: "select", options: ["Particular", "Plano Odonto Essencial", "Plano Sorriso Plus", "Empresa parceira"] }],
+    finishLabel: "Confirmar consulta", successTitle: "Consulta agendada!", successNote: "Traga um documento com foto e, se tiver, exames recentes."
+  });
+  $$("[data-esp]").forEach((b) => b.addEventListener("click", () => { api.state.services = [b.dataset.esp]; api.state.staff = null; api.go(1); document.getElementById("agendar").scrollIntoView({ behavior: "smooth" }); }));
+  $$("[data-doc]").forEach((b) => b.addEventListener("click", () => { const d = D.find((x) => x.id === b.dataset.doc); api.state.services = [d.esp[0]]; api.state.staff = d.id; api.go(2); document.getElementById("agendar").scrollIntoView({ behavior: "smooth" }); }));
+  Kit.boot({ model: "Clínica Vitalle", category: "Clínica e consultório" });
+})();
+</script>
+</body>
+</html>

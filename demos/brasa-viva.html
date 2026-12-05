@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Brasa Viva · Hamburgueria | Demonstração NUVORA WEB</title>
+<meta name="description" content="Site demonstrativo de hamburgueria com cardápio por categorias, montagem do lanche, carrinho e pedido simulado pelo WhatsApp. Criado pela NUVORA WEB.">
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#120D0A">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+<link rel="stylesheet" href="kit/kit.css">
+<style>
+:root{--bg:#120D0A;--surface:#1C1410;--surface-2:#2A1E17;--ink:#FBEFE3;--muted:#BBA594;--line:rgba(251,239,227,.12);--accent:#FF5A1F;--on-accent:#fff;--accent-soft:rgba(255,90,31,.14);--nav-bg:rgba(18,13,10,.86);--font-h:"Bebas Neue",Impact,sans-serif;--h-weight:400;--h-spacing:.01em;--radius:18px}
+.h1{font-size:clamp(3.4rem,8vw,6.4rem);line-height:.92}
+.h2{font-size:clamp(2.4rem,5vw,3.6rem);line-height:.95}
+.menu-h{font-size:2.2rem}
+.brand{font-size:30px;letter-spacing:.02em}
+.brand .brand-mark{border-radius:50% 50% 50% 10px;transform:rotate(-45deg);background:linear-gradient(135deg,#FFB23E,#FF5A1F)}
+.brand .brand-mark svg{transform:rotate(45deg)}
+.hero-split .photo{aspect-ratio:1/1;border-radius:32px}
+.hero .lead{color:var(--muted)}
+.sticker{position:absolute;right:6%;top:6%;z-index:2;width:118px;height:118px;border-radius:50%;background:#FFB23E;color:#1A100A;display:grid;place-content:center;text-align:center;font-weight:700;font-size:13px;line-height:1.1;transform:rotate(12deg)}
+.sticker b{font-family:var(--font-h);font-size:30px;font-weight:400}
+.promo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.promo div{padding:22px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--line)}
+.promo b{display:block;font-family:var(--font-h);font-size:28px;font-weight:400;color:#FFB23E}
+.promo p{color:var(--muted);font-size:14.5px}
+.mi-btn{background:var(--surface)}
+.fee{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;margin-top:20px}
+.fee .field{margin:0;min-width:220px;flex:1}
+.fee output{display:block;padding:14px 16px;border-radius:12px;background:var(--surface);font-weight:600;min-height:50px}
+@media (max-width:760px){.promo{grid-template-columns:minmax(0,1fr)}.sticker{width:92px;height:92px}.sticker b{font-size:24px}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#inicio"><span class="brand-mark"><svg class="ic" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg></span>BRASA VIVA</a>
+    <nav class="nav-links" aria-label="Menu"><a href="#cardapio">Cardápio</a><a href="#entrega">Entrega</a><a href="#contato">Contato</a></nav>
+    <div class="nav-actions">
+      <button class="icon-btn" type="button" data-cart-open aria-label="Ver pedido"><svg class="ic" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg><span class="badge-count" data-cart-count>0</span></button>
+      <button class="icon-btn burger" type="button" aria-label="Abrir menu" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="inicio">
+    <div class="wrap hero-split">
+      <div>
+        <span class="kicker">Hambúrguer artesanal na brasa</span>
+        <h1 class="h1">Sabor de brasa em cada mordida.</h1>
+        <p class="lead">Blend da casa, pão brioche e molhos feitos aqui. Monte seu lanche do seu jeito e peça pelo WhatsApp.</p>
+        <div class="hero-actions"><a class="btn" href="#cardapio">Montar meu pedido</a><a class="btn btn-outline" href="#entrega">Taxa de entrega</a></div>
+        <div class="hero-meta"><div><b>Terça a domingo</b>das 18h às 23h30</div><div><b>Entrega e retirada</b>40 min em média</div></div>
+      </div>
+      <div style="position:relative"><div data-img="photo-1542574271-7f3b92e6c821" data-w="900" data-sizes="(max-width:820px) 100vw, 50vw" data-alt="Hambúrguer artesanal com queijo" data-eager></div><div class="sticker">combo a partir de<b>R$ 39,90</b></div></div>
+    </div>
+  </section>
+
+  <section class="wrap promo" aria-label="Promoções">
+    <div><b>Terça do cheddar</b><p>Cheddar extra grátis em qualquer burger às terças.</p></div>
+    <div><b>Combo vira duplo</b><p>Por + R$ 9,00 o seu burger ganha mais uma carne.</p></div>
+    <div><b>Retire e economize</b><p>Sem taxa de entrega retirando no balcão.</p></div>
+  </section>
+
+  <section class="section" id="cardapio">
+    <div class="wrap">
+      <div class="sec-head"><span class="kicker">Cardápio</span><h2 class="h2">Escolha, monte e peça</h2><p class="lead">Toque no lanche para escolher ponto da carne, pão, adicionais e o combo.</p></div>
+      <div id="menu"></div>
+    </div>
+  </section>
+
+  <section class="section alt" id="entrega">
+    <div class="wrap">
+      <div class="sec-head"><span class="kicker">Entrega</span><h2 class="h2">Quanto custa a entrega?</h2><p class="lead">Escolha seu bairro para ver a taxa e o tempo estimado.</p></div>
+      <div class="fee"><div class="field"><label for="bairro">Bairro</label><select id="bairro"><option value="">Selecione</option></select></div><output id="feeOut" aria-live="polite">Escolha um bairro</output></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot" id="contato">
+  <div class="wrap">
+    <div><b>Brasa Viva</b><p>Rua do Fogo, 88 · Centro (endereço fictício)</p><p>WhatsApp (00) 00000-0000</p></div>
+    <div><b>Horário</b><p>Terça a domingo, 18h às 23h30</p></div>
+    <div><b>Links</b><ul><li><a href="#cardapio">Cardápio</a></li><li><a href="#">Instagram</a></li></ul></div>
+    <p class="copy">© <span data-year></span> Brasa Viva · Marca fictícia para demonstração.</p>
+  </div>
+</footer>
+
+<script src="../assets/config.js"></script>
+<script src="kit/kit.js"></script>
+<script>
+(function () {
+  const { $, money } = Kit;
+  const ponto = { id: "ponto", label: "Ponto da carne", type: "one", required: true, default: 1, options: [{ name: "Mal passado" }, { name: "Ao ponto" }, { name: "Bem passado" }] };
+  const pao = { id: "pao", label: "Pão", type: "one", required: true, default: 0, options: [{ name: "Brioche" }, { name: "Australiano", price: 2 }, { name: "Sem glúten", price: 4 }] };
+  const adic = { id: "adic", label: "Adicionais", type: "many", max: 4, options: [{ name: "Bacon", price: 5 }, { name: "Cheddar extra", price: 4 }, { name: "Cebola caramelizada", price: 3 }, { name: "Ovo", price: 3 }, { name: "Carne extra 150 g", price: 9 }] };
+  const combo = { id: "combo", label: "Transformar em combo", type: "one", required: true, default: 0, options: [{ name: "Só o lanche" }, { name: "Combo com fritas e bebida", desc: "Fritas médias + suco ou limonada", price: 14 }] };
+  const G = [ponto, pao, adic, combo];
+  const tam = { id: "tam", label: "Tamanho", type: "one", required: true, default: 0, options: [{ name: "Média" }, { name: "Grande", price: 6 }] };
+  const items = [
+    { id: "classico", cat: "burgers", name: "Brasa Clássico", desc: "Blend 160 g, queijo prato, alface, tomate e molho da casa.", price: 32.9, img: "photo-1568901346375-23c9450c58cd", tag: "Mais pedido", groups: G },
+    { id: "duplo", cat: "burgers", name: "Duplo Cheddar", desc: "Dois blends de 120 g, cheddar derretido e picles.", price: 38.9, img: "photo-1607013251379-e6eecfffe234", groups: G },
+    { id: "bacon", cat: "burgers", name: "Bacon Lovers", desc: "Blend 160 g, bacon crocante, cheddar e barbecue.", price: 39.9, img: "photo-1572802419224-296b0aeee0d9", groups: G },
+    { id: "salad", cat: "burgers", name: "Salad Burger", desc: "Blend 160 g, queijo, cebola roxa, alface e tomate.", price: 34.9, img: "photo-1571091718767-18b5b1457add", groups: G },
+    { id: "smash", cat: "burgers", name: "Smash da Casa", desc: "Duas carnes prensadas, queijo e cebola na chapa.", price: 29.9, img: "photo-1550547660-d9450f859349", tag: "Novo", groups: G },
+    { id: "c1", cat: "combos", name: "Combo Brasa", desc: "Brasa Clássico, fritas médias e bebida.", price: 39.9, img: "photo-1551782450-a2132b4ba21d", groups: [ponto, { id: "beb", label: "Bebida", type: "one", required: true, default: 0, options: [{ name: "Suco de laranja" }, { name: "Limonada" }] }] },
+    { id: "c2", cat: "combos", name: "Combo Família", desc: "3 burgers clássicos, 2 fritas grandes e 3 bebidas.", price: 119.9, img: "photo-1565299507177-b0ac66763828" },
+    { id: "fritas", cat: "acomp", name: "Fritas rústicas", desc: "Batata com casca, alecrim e maionese temperada.", price: 16.9, img: "photo-1615485290836-4ebcebf44aaf", groups: [tam, { id: "mol", label: "Molho extra", type: "many", max: 2, options: [{ name: "Cheddar", price: 4 }, { name: "Bacon", price: 5 }] }] },
+    { id: "laranja", cat: "bebidas", name: "Suco de laranja", desc: "Natural, 500 ml.", price: 11.9, img: "photo-1613478223719-2ab802602423" },
+    { id: "limonada", cat: "bebidas", name: "Limonada", desc: "Limão espremido com hortelã, 500 ml.", price: 10.9, img: "photo-1621506289937-a8e4df240d0b" },
+    { id: "doce", cat: "sobremesas", name: "Copo de morango", desc: "Creme, calda e morangos frescos.", price: 15.9, img: "photo-1717768021970-80af21b79c5e" }
+  ];
+  const cats = [{ id: "burgers", name: "Burgers" }, { id: "combos", name: "Combos" }, { id: "acomp", name: "Acompanhamentos" }, { id: "bebidas", name: "Bebidas" }, { id: "sobremesas", name: "Sobremesas" }];
+  const cart = Kit.cart({ id: "brasa", title: "Seu pedido", mode: "whatsapp", business: "Brasa Viva", checkoutLabel: "Pedir pelo WhatsApp", feeLabel: "Entrega", fee: () => 7, emptyText: "Seu pedido ainda está vazio.", obsPh: "Ex.: sem picles" });
+  Kit.menu($("#menu"), { cats, items, cart, obsPh: "Ex.: sem picles" });
+  Kit.cartFab(cart, "Ver pedido");
+
+  const B = { "Centro": [0, "25–35 min"], "Jardim América": [6, "30–40 min"], "Vila Nova": [7, "35–45 min"], "Bela Vista": [8, "35–50 min"], "Praia Norte": [10, "45–60 min"] };
+  const sel = $("#bairro");
+  sel.innerHTML += Object.keys(B).map((b) => `<option>${b}</option>`).join("");
+  sel.addEventListener("change", () => { const v = B[sel.value]; $("#feeOut").textContent = v ? `${v[0] ? "Taxa " + money(v[0]) : "Entrega grátis"} · chega em ${v[1]}` : "Escolha um bairro"; });
+  Kit.boot({ model: "Brasa Viva", category: "Hamburgueria" });
+})();
+</script>
+</body>
+</html>

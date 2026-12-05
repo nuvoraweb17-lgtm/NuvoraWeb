@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vértice Engenharia · Site institucional | Demonstração NUVORA WEB</title>
+<meta name="description" content="Site institucional demonstrativo de empresa de engenharia com várias páginas, portfólio de projetos com filtros e pedido de proposta. Criado pela NUVORA WEB.">
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#0F2742">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+<link rel="stylesheet" href="kit/kit.css">
+<style>
+:root{--bg:#FFFFFF;--surface:#F3F5F8;--surface-2:#E3E8EF;--ink:#0F2742;--muted:#566578;--line:rgba(15,39,66,.11);--accent:#0F2742;--on-accent:#fff;--accent-soft:rgba(15,39,66,.07);--nav-bg:rgba(255,255,255,.92);--font-h:"Manrope",system-ui,sans-serif;--h-weight:800;--h-spacing:-.035em;--radius:10px;--btn-radius:8px;--amber:#F2A541}
+.brand{font-size:20px}
+.brand .brand-mark{background:none;width:0;height:0;border-left:14px solid transparent;border-right:14px solid transparent;border-bottom:24px solid var(--amber);border-radius:0}
+.brand span.lt{font-weight:500;color:var(--muted)}
+.btn.amber{background:var(--amber);color:#0F2742}
+.hero-full::after{background:linear-gradient(90deg,rgba(15,39,66,.94) 35%,rgba(15,39,66,.4))}
+.hero-full{min-height:min(78vh,660px);align-items:center}
+.hero-full .lead{color:#C9D6E6}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin-top:-40px;position:relative;z-index:3}
+.kpis div{background:#fff;padding:22px}
+.kpis b{display:block;font-size:30px;font-weight:800;letter-spacing:-.03em}
+.kpis span{color:var(--muted);font-size:14px}
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.svc .card{border-top:3px solid var(--amber)}
+.svc .ic{width:28px;height:28px;color:var(--amber);margin-bottom:12px}
+.svc ul{margin:12px 0 0;padding-left:18px;color:var(--muted);font-size:14.5px}
+.proj{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.pj{text-align:left;padding:0;border:0;background:none;cursor:pointer}
+.pj .photo{aspect-ratio:4/3;border-radius:var(--radius)}
+.pj .photo img{transition:transform .6s}.pj:hover .photo img{transform:scale(1.05)}
+.pj b{display:block;margin-top:12px;font-size:16px}
+.pj span{color:var(--muted);font-size:14px}
+.page-head{padding:56px 0 36px;background:var(--surface)}
+.timeline{display:grid;gap:0;border-left:2px solid var(--amber);margin-left:8px}
+.timeline div{position:relative;padding:0 0 26px 24px}
+.timeline div::before{content:"";position:absolute;left:-7px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--amber)}
+.timeline b{display:block}
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:40px;align-items:start}
+.map{aspect-ratio:4/3;border-radius:var(--radius);background:repeating-linear-gradient(0deg,#E9EEF4 0 1px,transparent 1px 40px),repeating-linear-gradient(90deg,#E9EEF4 0 1px,transparent 1px 40px),#F5F7FA;position:relative;display:grid;place-items:center;color:var(--muted);font-size:14px;margin-top:20px}
+.map .pin{width:44px;height:44px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--amber);box-shadow:0 10px 20px -8px rgba(0,0,0,.4)}
+@media (max-width:900px){.svc,.proj{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.contact{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.svc,.proj{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#/inicio"><span class="brand-mark"></span>Vértice <span class="lt">Engenharia</span></a>
+    <nav class="nav-links" aria-label="Menu"><a href="#/inicio">Início</a><a href="#/servicos">Serviços</a><a href="#/projetos">Projetos</a><a href="#/empresa">A empresa</a><a href="#/contato">Contato</a></nav>
+    <div class="nav-actions">
+      <a class="btn btn-sm amber cta-desk" href="#/contato">Solicitar proposta</a>
+      <button class="icon-btn burger" type="button" aria-label="Abrir menu" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div data-page="inicio" data-title="Início">
+    <section class="hero-full">
+      <div data-img="photo-1694521787673-28cbd8830ea5" data-w="1600" data-alt="Equipe de engenharia em uma obra" data-eager></div>
+      <div class="wrap"><span class="kicker" style="color:var(--amber)">Engenharia civil e consultoria</span><h1 class="h1" style="max-width:15ch">Projetos que sustentam o crescimento da sua empresa.</h1><p class="lead">Do estudo de viabilidade à entrega da obra, com equipe técnica própria e acompanhamento em cada etapa.</p><div class="hero-actions"><a class="btn amber" href="#/contato">Solicitar proposta</a><a class="btn btn-outline" href="#/projetos" style="color:#fff">Ver projetos</a></div></div>
+    </section>
+    <div class="wrap kpis"><div><b>15 anos</b><span>de atuação</span></div><div><b>+320</b><span>projetos entregues</span></div><div><b>4</b><span>estados atendidos</span></div><div><b>100%</b><span>equipe própria</span></div></div>
+    <section class="section"><div class="wrap"><div class="row" style="justify-content:space-between;margin-bottom:26px"><div class="sec-head" style="margin:0"><span class="kicker">O que fazemos</span><h2 class="h2">Áreas de atuação</h2></div><a class="link" href="#/servicos">Todos os serviços</a></div><div class="svc" id="svcHome"></div></div></section>
+    <section class="section alt"><div class="wrap"><div class="row" style="justify-content:space-between;margin-bottom:26px"><h2 class="h2">Projetos recentes</h2><a class="link" href="#/projetos">Ver portfólio</a></div><div class="proj" id="projHome"></div></div></section>
+  </div>
+
+  <div data-page="servicos" data-title="Serviços">
+    <section class="page-head"><div class="wrap"><span class="kicker">Serviços</span><h1 class="h1" style="font-size:clamp(2.2rem,4.5vw,3.4rem)">Engenharia de ponta a ponta</h1></div></section>
+    <section class="section"><div class="wrap"><div class="svc" id="svcAll"></div></div></section>
+  </div>
+
+  <div data-page="projetos" data-title="Projetos">
+    <section class="page-head"><div class="wrap"><span class="kicker">Portfólio</span><h1 class="h1" style="font-size:clamp(2.2rem,4.5vw,3.4rem)">Projetos</h1><p class="lead">Imagens e dados ilustrativos usados nesta demonstração.</p></div></section>
+    <section class="section" style="padding-top:36px"><div class="wrap">
+      <div class="chips scroll" role="group" aria-label="Filtrar projetos" data-filter-group="#projAll > .pj" style="margin-bottom:24px"><button class="chip" type="button" data-filter="all" aria-pressed="true">Todos</button><button class="chip" type="button" data-filter="residencial" aria-pressed="false">Residencial</button><button class="chip" type="button" data-filter="comercial" aria-pressed="false">Comercial</button><button class="chip" type="button" data-filter="corporativo" aria-pressed="false">Corporativo</button></div>
+      <div class="proj" id="projAll"></div></div></section>
+  </div>
+
+  <div data-page="empresa" data-title="A empresa">
+    <section class="page-head"><div class="wrap"><span class="kicker">A empresa</span><h1 class="h1" style="font-size:clamp(2.2rem,4.5vw,3.4rem)">Engenharia com responsabilidade</h1></div></section>
+    <section class="section"><div class="wrap hero-split" style="align-items:start"><div><h2 class="h3" style="margin-bottom:12px">Nossa trajetória</h2><div class="timeline"><div><b>2011</b><span class="muted">Fundação com foco em projetos estruturais residenciais.</span></div><div><b>2015</b><span class="muted">Início da área de gestão de obras comerciais.</span></div><div><b>2019</b><span class="muted">Escritório regional e laudos técnicos.</span></div><div><b>Hoje</b><span class="muted">Atuação em 4 estados com equipe própria.</span></div></div>
+      <h2 class="h3" style="margin:24px 0 12px">Valores</h2><div class="chips"><span class="chip" style="cursor:default">Segurança</span><span class="chip" style="cursor:default">Transparência</span><span class="chip" style="cursor:default">Prazo cumprido</span></div></div>
+      <div data-img="photo-1631193816258-28b44b21e78b" data-w="900" data-sizes="(max-width:820px) 100vw, 50vw" data-alt="Escritório amplo com mesas de trabalho" style="border-radius:10px"></div></div></section>
+  </div>
+
+  <div data-page="contato" data-title="Contato">
+    <section class="page-head"><div class="wrap"><span class="kicker">Contato</span><h1 class="h1" style="font-size:clamp(2.2rem,4.5vw,3.4rem)">Solicite uma proposta</h1></div></section>
+    <section class="section"><div class="wrap contact">
+      <div><p class="lead" style="margin-top:0">Conte sobre o seu projeto. Retornamos em até 2 dias úteis com os próximos passos.</p>
+        <div class="card soft" style="margin-top:20px"><p><b>Endereço</b><br>Av. Paulista Fictícia, 1000 · conj. 52</p><p style="margin-top:10px"><b>Telefone</b><br>(00) 0000-0000</p><p style="margin-top:10px"><b>E-mail</b><br>contato@vertice.demo</p></div>
+        <div class="map" role="img" aria-label="Mapa ilustrativo"><span class="pin"></span></div></div>
+      <form class="card" id="propForm" novalidate></form>
+    </div></section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div><b>Vértice Engenharia</b><p>Empresa fictícia criada para demonstração. Registro profissional: dado fictício.</p></div>
+    <div><b>Páginas</b><ul><li><a href="#/servicos">Serviços</a></li><li><a href="#/projetos">Projetos</a></li><li><a href="#/empresa">A empresa</a></li></ul></div>
+    <div><b>Contato</b><ul><li><a href="#/contato">Solicitar proposta</a></li><li><a href="#">LinkedIn</a></li></ul></div>
+    <p class="copy">© <span data-year></span> Vértice Engenharia · Marca fictícia para demonstração.</p>
+  </div>
+</footer>
+
+<script src="../assets/config.js"></script>
+<script src="kit/kit.js"></script>
+<script>
+(function () {
+  const { $, $$, esc, icon } = Kit;
+  const SV = [
+    { n: "Projetos estruturais", d: "Cálculo e detalhamento para obras residenciais, comerciais e industriais.", ic: "building", l: ["Concreto armado", "Estruturas metálicas", "Compatibilização BIM"] },
+    { n: "Gestão de obras", d: "Planejamento, cronograma e controle de custos do início ao fim.", ic: "calendar", l: ["Orçamento executivo", "Fiscalização", "Relatórios semanais"] },
+    { n: "Laudos técnicos", d: "Vistorias, perícias e laudos para regularização de imóveis.", ic: "shield", l: ["Laudo de vistoria", "Inspeção predial", "Regularização"] },
+    { n: "Consultoria de viabilidade", d: "Análise técnica e financeira antes de investir.", ic: "ruler", l: ["Estudo de massa", "Análise de custos"] },
+    { n: "Reformas corporativas", d: "Adequação de escritórios com obra limpa e prazo curto.", ic: "tool", l: ["Layout", "Instalações", "Acabamentos"] },
+    { n: "Eficiência energética", d: "Projetos para reduzir consumo e custos de operação.", ic: "leaf", l: ["Iluminação", "Energia solar"] }
+  ];
+  const svcCard = (s, full) => `<article class="card">${icon(s.ic)}<h3>${s.n}</h3><p>${s.d}</p>${full ? `<ul>${s.l.map((x) => `<li>${x}</li>`).join("")}</ul><a class="btn btn-sm btn-outline" href="#/contato" style="margin-top:16px">Pedir proposta</a>` : ""}</article>`;
+  $("#svcHome").innerHTML = SV.slice(0, 3).map((s) => svcCard(s)).join("");
+  $("#svcAll").innerHTML = SV.map((s) => svcCard(s, true)).join("");
+  const PJ = [
+    { n: "Residencial Jardins", c: "residencial", loc: "São José (fictício)", img: "photo-1613490493576-7fde63acd811", a: "2.400 m²", y: "2025" },
+    { n: "Casa Vista Serra", c: "residencial", loc: "Alto da Serra (fictício)", img: "photo-1628012209120-d9db7abf7eab", a: "420 m²", y: "2024" },
+    { n: "Sede corporativa Norte", c: "corporativo", loc: "Centro (fictício)", img: "photo-1497366811353-6870744d04b2", a: "1.100 m²", y: "2024" },
+    { n: "Centro comercial Praça", c: "comercial", loc: "Bela Vista (fictício)", img: "photo-1691425700585-c108acad6467", a: "3.800 m²", y: "2023" },
+    { n: "Escritório Coworking 22", c: "corporativo", loc: "Centro (fictício)", img: "photo-1497366754035-f200968a6e72", a: "650 m²", y: "2023" },
+    { n: "Condomínio Lagoa", c: "residencial", loc: "Lagoa (fictício)", img: "photo-1670589953882-b94c9cb380f5", a: "5.200 m²", y: "2022" }
+  ];
+  const pj = (p) => `<button type="button" class="pj" data-cat="${p.c}" data-pj="${p.n}">${Kit.photo(p.img, { w: 600, alt: p.n, sizes: "(max-width:640px) 100vw, 33vw" })}<b>${esc(p.n)}</b><span>${p.c[0].toUpperCase() + p.c.slice(1)} · ${p.y}</span></button>`;
+  $("#projHome").innerHTML = PJ.slice(0, 3).map(pj).join("");
+  $("#projAll").innerHTML = PJ.map(pj).join("");
+  $$("[data-pj]").forEach((b) => b.addEventListener("click", () => {
+    const p = PJ.find((x) => x.n === b.dataset.pj);
+    Kit.modal(`${Kit.photo(p.img, { w: 1000, alt: p.n, cls: "", sizes: "700px" }).replace('class="photo ', 'style="aspect-ratio:16/9;border-radius:10px" class="photo ')}<h2 class="h2" style="font-size:1.8rem;margin-top:18px">${esc(p.n)}</h2>
+      <div class="summary" style="margin-top:14px"><div><span>Segmento</span><b>${p.c}</b></div><div><span>Local</span><b>${p.loc}</b></div><div><span>Área</span><b>${p.a}</b></div><div><span>Entrega</span><b>${p.y}</b></div></div>
+      <p class="muted" style="margin-top:14px">Projeto estrutural, compatibilização e gestão da obra. Dados ilustrativos desta demonstração.</p><a class="btn" href="#/contato" data-close style="margin-top:16px">Quero um projeto assim</a>`, { width: 760, label: p.n });
+  }));
+  const f = $("#propForm");
+  f.innerHTML = `<h2 class="h3" style="margin-bottom:16px">Dados do projeto</h2><div class="fgrid">${Kit.field("nome", "Nome")}${Kit.field("empresa", "Empresa", { optional: true })}${Kit.field("email", "E-mail", { type: "email" })}${Kit.field("tel", "Telefone", { type: "tel" })}${Kit.field("tipo", "Tipo de serviço", { type: "select", options: SV.map((s) => s.n), full: true })}${Kit.field("prazo", "Prazo desejado", { type: "select", options: ["Até 3 meses", "3 a 6 meses", "Mais de 6 meses", "Ainda não sei"] })}${Kit.field("area", "Área aproximada (m²)", { optional: true, type: "number" })}${Kit.field("msg", "Descreva o projeto", { type: "textarea", full: true })}</div><button class="btn btn-block amber" type="submit">Enviar solicitação</button><p class="muted" style="font-size:13px;margin-top:10px">Demonstração: nenhum dado é enviado.</p>`;
+  Kit.bindMasks(f);
+  f.addEventListener("submit", (e) => { e.preventDefault(); if (!Kit.validate(f)) return; const v = Kit.formData(f); Kit.modal(`<div class="success"><span class="ok">${icon("check")}</span><h3 class="h3">Solicitação enviada!</h3><p class="muted">Obrigado, ${esc(v.nome.split(" ")[0])}. Em um site real, a equipe da Vértice responderia em ${esc(v.email)} em até 2 dias úteis.</p><div class="notice" style="text-align:left">${icon("info")}<span><b>Simulação.</b> Nenhuma mensagem foi enviada.</span></div><button class="btn btn-block" type="button" data-close>Fechar</button></div>`, { width: 460 }); f.reset(); });
+  Kit.boot({ model: "Vértice Engenharia", category: "Empresa e escritório", router: "inicio" });
+})();
+</script>
+</body>
+</html>

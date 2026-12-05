@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sabor da Casa · Restaurante e lanchonete | Demonstração NUVORA WEB</title>
+<meta name="description" content="Site demonstrativo de restaurante e lanchonete com cardápio digital, carrinho de pedidos e pedido simulado pelo WhatsApp. Criado pela NUVORA WEB.">
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#FFFBF4">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+<link rel="stylesheet" href="kit/kit.css">
+<style>
+:root{--bg:#FFFBF4;--surface:#F6EEE1;--surface-2:#EADFCC;--ink:#2A2118;--muted:#7B6D5D;--line:rgba(42,33,24,.12);--accent:#2F5D50;--on-accent:#fff;--accent-soft:rgba(47,93,80,.1);--nav-bg:rgba(255,251,244,.9);--font-h:"DM Serif Display",Georgia,serif;--h-weight:400;--h-spacing:0;--radius:18px;--mustard:#E0A526}
+.brand .brand-mark{background:var(--mustard);color:#2A2118;font-family:var(--font-h)}
+.hero-full{min-height:min(78vh,680px)}
+.hero-full .h1{max-width:13ch}
+.hero-full .lead{color:#F3EBDD}
+.status{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.14);backdrop-filter:blur(6px);font-size:14px;font-weight:600;margin-bottom:18px}
+.status i{width:8px;height:8px;border-radius:50%;background:#4ADE80}
+.status.closed i{background:#F87171}
+.info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:-48px;position:relative;z-index:3}
+.info .card{display:flex;gap:14px;align-items:flex-start;box-shadow:var(--shadow)}
+.info .ic{width:26px;height:26px;color:var(--accent)}
+.res{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.res .photo{border-radius:var(--radius);aspect-ratio:4/3.4}
+@media (max-width:760px){.info{grid-template-columns:minmax(0,1fr);margin-top:20px}.res{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#inicio"><span class="brand-mark">S</span>Sabor da Casa</a>
+    <nav class="nav-links" aria-label="Menu"><a href="#cardapio">Cardápio</a><a href="#reservas">Reservas</a><a href="#contato">Contato</a></nav>
+    <div class="nav-actions">
+      <button class="icon-btn" type="button" data-cart-open aria-label="Ver pedido"><svg class="ic" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg><span class="badge-count" data-cart-count>0</span></button>
+      <button class="icon-btn burger" type="button" aria-label="Abrir menu" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero-full" id="inicio">
+    <div data-img="photo-1682264933304-1943bfa8df38" data-w="1600" data-alt="Mesa com pratos e bebidas" data-eager></div>
+    <div class="wrap">
+      <span class="status" id="status"><i></i><span></span></span>
+      <h1 class="h1">Comida caseira, feita na hora.</h1>
+      <p class="lead">Pratos do dia, lanches e sucos naturais. Monte seu pedido pelo cardápio e envie pelo WhatsApp em poucos toques.</p>
+      <div class="hero-actions"><a class="btn btn-light" href="#cardapio">Ver cardápio</a><a class="btn btn-outline" href="#reservas" style="color:#fff">Reservar mesa</a></div>
+    </div>
+  </section>
+
+  <div class="wrap info">
+    <div class="card"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><div><b>Seg a sáb, 11h às 22h</b><p>Almoço executivo até 15h</p></div></div>
+    <div class="card"><svg class="ic" viewBox="0 0 24 24"><path d="M1 3h15v13H1zM16 8h4l3 3v5h-7z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg><div><b>Entrega em 30 a 45 min</b><p>Taxa de R$ 6,00 na região</p></div></div>
+    <div class="card"><svg class="ic" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><div><b>Retirada no balcão</b><p>Sem taxa, pronto em 20 min</p></div></div>
+  </div>
+
+  <section class="section" id="cardapio">
+    <div class="wrap">
+      <div class="sec-head"><span class="kicker">Cardápio digital</span><h2 class="h2">O que vai ser hoje?</h2><p class="lead">Toque em um item para escolher acompanhamentos e adicionais.</p></div>
+      <div id="menu"></div>
+    </div>
+  </section>
+
+  <section class="section alt" id="reservas">
+    <div class="wrap res">
+      <div data-img="photo-1663530761401-15eefb544889" data-w="900" data-sizes="(max-width:760px) 100vw, 50vw" data-alt="Chef finalizando um prato"></div>
+      <div>
+        <span class="kicker">Reservas</span><h2 class="h2">Reserve sua mesa</h2><p class="lead" style="margin-bottom:22px">Para grupos e datas especiais. Confirmamos pelo WhatsApp.</p>
+        <form id="resForm" novalidate class="fgrid"></form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot" id="contato">
+  <div class="wrap">
+    <div><b>Sabor da Casa</b><p>Av. Central, 450 · Centro (endereço fictício)</p><p>WhatsApp (00) 00000-0000</p></div>
+    <div><b>Horário</b><p>Segunda a sábado, 11h às 22h<br>Domingo fechado</p></div>
+    <div><b>Links</b><ul><li><a href="#cardapio">Cardápio</a></li><li><a href="#reservas">Reservas</a></li><li><a href="#">Instagram</a></li></ul></div>
+    <p class="copy">© <span data-year></span> Sabor da Casa · Marca fictícia para demonstração.</p>
+  </div>
+</footer>
+
+<script src="../assets/config.js"></script>
+<script src="kit/kit.js"></script>
+<script>
+(function () {
+  const { $, field } = Kit;
+  const acomp = { id: "acomp", label: "Acompanhamento", type: "one", required: true, options: [{ name: "Arroz, feijão e fritas" }, { name: "Purê de batata" }, { name: "Legumes no vapor" }, { name: "Salada verde" }] };
+  const adic = { id: "adic", label: "Adicionais", type: "many", max: 3, options: [{ name: "Bacon", price: 4 }, { name: "Queijo extra", price: 3 }, { name: "Ovo", price: 2.5 }, { name: "Catupiry", price: 4 }] };
+  const tam = { id: "tam", label: "Tamanho", type: "one", required: true, default: 0, options: [{ name: "300 ml" }, { name: "500 ml", price: 4 }] };
+  const acu = { id: "acu", label: "Açúcar", type: "one", required: true, default: 0, options: [{ name: "Com açúcar" }, { name: "Sem açúcar" }, { name: "Adoçante" }] };
+  const items = [
+    { id: "file", cat: "pratos", name: "Filé grelhado", desc: "Filé ao ponto com molho da casa e legumes.", price: 46.9, img: "photo-1568376794508-ae52c6ab3929", tag: "Mais pedido", groups: [acomp, { id: "ponto", label: "Ponto da carne", type: "one", required: true, options: [{ name: "Mal passado" }, { name: "Ao ponto" }, { name: "Bem passado" }] }] },
+    { id: "peixe", cat: "pratos", name: "Peixe grelhado", desc: "Filé de peixe com legumes e azeite de ervas.", price: 42.9, img: "photo-1676471926534-d5c9771909fa", groups: [acomp] },
+    { id: "exec", cat: "pratos", name: "Prato executivo do dia", desc: "Proteína do dia, arroz, feijão e salada. Até 15h.", price: 29.9, img: "photo-1414235077428-338989a2e8c0", tag: "Almoço", groups: [acomp] },
+    { id: "brus", cat: "pratos", name: "Bruschetta da casa", desc: "Pão de fermentação natural com tomate e manjericão.", price: 24.9, img: "photo-1579631542761-d7c4e913f8d4" },
+    { id: "frango", cat: "lanches", name: "Sanduíche de frango crocante", desc: "Frango empanado, salada e maionese temperada.", price: 32.9, img: "photo-1785960072741-a049c641f795", groups: [adic] },
+    { id: "club", cat: "lanches", name: "Club sandwich", desc: "Três camadas com peito de peru, bacon e salada.", price: 34.9, img: "photo-1540713434306-58505cf1b6fc", groups: [adic] },
+    { id: "ciabatta", cat: "lanches", name: "Ciabatta italiana", desc: "Salame, queijo grelhado, folhas e azeitonas.", price: 36.9, img: "photo-1785960072671-adedfa5d9fc8", groups: [adic] },
+    { id: "misto", cat: "lanches", name: "Misto quente na chapa", desc: "Pão de forma, presunto e queijo derretido.", price: 16.9, img: "photo-1528736235302-52922df5c122", groups: [adic] },
+    { id: "laranja", cat: "bebidas", name: "Suco de laranja", desc: "Natural, espremido na hora.", price: 9.9, img: "photo-1600271886742-f049cd451bba", groups: [tam, acu] },
+    { id: "limonada", cat: "bebidas", name: "Limonada", desc: "Limão, água gelada e hortelã.", price: 8.9, img: "photo-1607690506833-498e04ab3ffa", groups: [tam, acu] },
+    { id: "verde", cat: "bebidas", name: "Suco verde", desc: "Couve, maçã, gengibre e limão.", price: 11.9, img: "photo-1603569283847-aa295f0d016a", groups: [tam, acu] },
+    { id: "vermelho", cat: "bebidas", name: "Suco de frutas vermelhas", desc: "Morango, amora e framboesa.", price: 12.9, img: "photo-1622597467836-f3285f2131b8", groups: [tam, acu] },
+    { id: "morango", cat: "sobremesas", name: "Copo de morango", desc: "Creme, calda de morango e frutas frescas.", price: 15.9, img: "photo-1717768021970-80af21b79c5e" }
+  ];
+  const cats = [{ id: "pratos", name: "Pratos" }, { id: "lanches", name: "Lanches" }, { id: "bebidas", name: "Bebidas" }, { id: "sobremesas", name: "Sobremesas" }];
+  const cart = Kit.cart({ id: "sabor", title: "Seu pedido", mode: "whatsapp", business: "Sabor da Casa", checkoutLabel: "Pedir pelo WhatsApp", feeLabel: "Entrega", fee: () => 6, icon: "bag", emptyText: "Seu pedido ainda está vazio." });
+  Kit.menu($("#menu"), { cats, items, cart });
+  Kit.cartFab(cart, "Ver pedido");
+
+  const now = new Date(); const h = now.getHours(); const open = now.getDay() !== 0 && h >= 11 && h < 22;
+  const st = $("#status"); st.classList.toggle("closed", !open); st.querySelector("span").textContent = open ? "Aberto agora · pedidos até 21h45" : "Fechado agora · faça sua reserva";
+
+  const f = $("#resForm");
+  f.innerHTML = field("nome", "Nome", { auto: "name" }) + field("tel", "WhatsApp", { type: "tel" }) + field("data", "Data", { type: "date" }) + field("hora", "Horário", { type: "select", options: ["12:00", "12:30", "13:00", "19:00", "19:30", "20:00", "20:30"] }) + field("pessoas", "Pessoas", { type: "select", options: ["2", "3", "4", "5", "6", "7", "8 ou mais"] }) + field("ocasiao", "Ocasião", { type: "select", options: ["Sem ocasião especial", "Aniversário", "Reunião de trabalho", "Encontro"], optional: true }) + `<div class="full"><button class="btn btn-block" type="submit">Solicitar reserva</button></div>`;
+  Kit.bindMasks(f);
+  const d = f.querySelector('input[type=date]'); d.min = new Date().toISOString().slice(0, 10);
+  f.addEventListener("submit", (e) => {
+    e.preventDefault(); if (!Kit.validate(f)) return;
+    const v = Kit.formData(f);
+    Kit.waSim({ business: "Sabor da Casa", message: `Olá! Gostaria de reservar uma mesa.\n\nNome: ${v.nome}\nData: ${v.data.split("-").reverse().join("/")} às ${v.hora}\nPessoas: ${v.pessoas}${v.ocasiao ? `\nOcasião: ${v.ocasiao}` : ""}`, onClose: () => f.reset() });
+  });
+  Kit.boot({ model: "Sabor da Casa", category: "Restaurante e lanchonete" });
+})();
+</script>
+</body>
+</html>

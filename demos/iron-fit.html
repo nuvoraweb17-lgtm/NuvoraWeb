@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Iron Fit · Academia | Demonstração NUVORA WEB</title>
+<meta name="description" content="Site demonstrativo de academia com planos, grade de aulas, reserva de vaga, aula experimental e matrícula simulada. Criado pela NUVORA WEB.">
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#0B0B0C">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+<link rel="stylesheet" href="kit/kit.css">
+<style>
+:root{--bg:#0B0B0C;--surface:#151517;--surface-2:#202024;--ink:#F4F4F2;--muted:#A3A3A8;--line:rgba(244,244,242,.12);--accent:#FFD400;--on-accent:#111;--accent-soft:rgba(255,212,0,.12);--nav-bg:rgba(11,11,12,.86);--font-h:"Bebas Neue",Impact,sans-serif;--h-weight:400;--h-spacing:.01em;--radius:14px}
+.h1{font-size:clamp(3.6rem,9vw,7.4rem);line-height:.9}
+.h2{font-size:clamp(2.6rem,5.5vw,4rem);line-height:.95}
+.h3{font-size:1.7rem}
+.brand{font-size:30px}
+.brand .brand-mark{border-radius:8px}
+.hero-full::after{background:linear-gradient(90deg,rgba(11,11,12,.92) 30%,rgba(11,11,12,.4)),linear-gradient(0deg,#0B0B0C,transparent 40%)}
+.hero-full .lead{color:#D2D2D6}
+.nums{display:flex;gap:36px;margin-top:36px;flex-wrap:wrap}
+.nums b{display:block;font-family:var(--font-h);font-size:44px;font-weight:400;color:var(--accent);line-height:1}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.plan{padding:28px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--line);display:flex;flex-direction:column;gap:14px}
+.plan.hl{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 30px 60px -30px rgba(255,212,0,.35)}
+.plan .v{font-family:var(--font-h);font-size:56px;line-height:1}
+.plan .v small{font-family:var(--font-b);font-size:15px;color:var(--muted)}
+.plan ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:14.5px;color:var(--muted)}
+.plan li::before{content:"✓";color:var(--accent);font-weight:700;margin-right:8px}
+.plan .btn{margin-top:auto}
+.sched-wrap{display:grid;gap:16px}
+.cls{display:grid;gap:10px}
+.cl{display:grid;grid-template-columns:80px minmax(0,1fr) auto auto;gap:16px;align-items:center;padding:16px 18px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--line)}
+.cl time{font-family:var(--font-h);font-size:28px;color:var(--accent)}
+.cl b{display:block;font-size:16px}
+.cl small{color:var(--muted);font-size:13.5px}
+.cl .left{font-size:13.5px;color:var(--muted);white-space:nowrap}
+.cl .left.low{color:#FF8A65}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.box{padding:28px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--line)}
+.imc-out{margin-top:6px;padding:16px;border-radius:12px;background:var(--surface-2);display:none}
+.imc-out.show{display:block}
+.imc-out b{font-family:var(--font-h);font-size:40px;font-weight:400;color:var(--accent);margin-right:10px}
+@media (max-width:900px){.plans,.two{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.cl{grid-template-columns:64px minmax(0,1fr);row-gap:8px}.cl .left{grid-column:2}.cl .btn{grid-column:1/-1}.box{padding:18px}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#inicio"><span class="brand-mark"><svg class="ic" viewBox="0 0 24 24"><path d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11"/></svg></span>IRON FIT</a>
+    <nav class="nav-links" aria-label="Menu"><a href="#planos">Planos</a><a href="#aulas">Aulas</a><a href="#experimental">Aula experimental</a><a href="#imc">IMC</a></nav>
+    <div class="nav-actions">
+      <a class="btn btn-sm cta-desk" href="#planos">Matricule-se</a>
+      <button class="icon-btn burger" type="button" aria-label="Abrir menu" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero-full" id="inicio">
+    <div data-img="photo-1623874514711-0f321325f318" data-w="1600" data-alt="Academia ampla com equipamentos de musculação" data-eager></div>
+    <div class="wrap">
+      <span class="kicker">Musculação · funcional · lutas</span>
+      <h1 class="h1">Treine forte.<br>Evolua todo dia.</h1>
+      <p class="lead">Estrutura completa, aulas coletivas e professores acompanhando seu treino. Faça uma aula experimental grátis.</p>
+      <div class="hero-actions"><a class="btn" href="#experimental">Agendar aula grátis</a><a class="btn btn-outline" href="#planos">Ver planos</a></div>
+      <div class="nums"><div><b>6h–23h</b>de segunda a sexta</div><div><b>+40</b>aulas por semana</div><div><b>1.200 m²</b>de área de treino</div></div>
+    </div>
+  </section>
+
+  <section class="section" id="planos">
+    <div class="wrap">
+      <div class="row" style="justify-content:space-between;align-items:flex-end">
+        <div class="sec-head" style="margin:0"><span class="kicker">Planos</span><h2 class="h2">Escolha seu plano</h2></div>
+        <div class="seg" role="group" aria-label="Período do plano"><button type="button" aria-pressed="true" data-per="m">Mensal</button><button type="button" aria-pressed="false" data-per="a">Anual · economize 20%</button></div>
+      </div>
+      <div class="plans" id="plans"></div>
+    </div>
+  </section>
+
+  <section class="section alt" id="aulas">
+    <div class="wrap sched-wrap">
+      <div class="sec-head" style="margin-bottom:8px"><span class="kicker">Grade de aulas</span><h2 class="h2">Reserve sua vaga</h2></div>
+      <div class="chips scroll" role="tablist" aria-label="Dia da semana" id="days"></div>
+      <div class="chips scroll" role="group" aria-label="Modalidade" id="mods"></div>
+      <div class="cls" id="classes" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="section" id="experimental">
+    <div class="wrap two">
+      <div><span class="kicker">Aula experimental</span><h2 class="h2">Sua primeira aula é por nossa conta</h2><p class="lead">Escolha a modalidade, o dia e o horário. Um professor recebe você na recepção.</p>
+        <div class="gallery" style="margin-top:28px" id="gallery"></div></div>
+      <div class="box" id="booking"></div>
+    </div>
+  </section>
+
+  <section class="section alt" id="imc">
+    <div class="wrap two">
+      <div><span class="kicker">Calculadora</span><h2 class="h2">Calcule seu IMC</h2><p class="lead">O índice de massa corporal é uma referência inicial. Na avaliação física, nossos professores analisam muito mais do que isso.</p></div>
+      <form class="box" id="imcForm" novalidate>
+        <div class="fgrid">
+          <div class="field"><label for="peso">Peso (kg)</label><input id="peso" type="number" inputmode="decimal" min="20" max="300" step="0.1" required placeholder="Ex.: 72"><span class="err"></span></div>
+          <div class="field"><label for="alt">Altura (cm)</label><input id="alt" type="number" inputmode="numeric" min="100" max="230" required placeholder="Ex.: 175"><span class="err"></span></div>
+        </div>
+        <button class="btn btn-block" type="submit">Calcular</button>
+        <div class="imc-out" id="imcOut" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div><b>Iron Fit</b><p>Av. dos Esportes, 1000 (endereço fictício)</p><p>WhatsApp (00) 00000-0000</p></div>
+    <div><b>Horário</b><p>Seg a sex, 6h às 23h<br>Sáb, 8h às 14h</p></div>
+    <div><b>Links</b><ul><li><a href="#planos">Planos</a></li><li><a href="#aulas">Grade de aulas</a></li></ul></div>
+    <p class="copy">© <span data-year></span> Iron Fit · Marca fictícia para demonstração.</p>
+  </div>
+</footer>
+
+<script src="../assets/config.js"></script>
+<script src="kit/kit.js"></script>
+<script>
+(function () {
+  const { $, $$, money, esc } = Kit;
+  const PLANS = [
+    { id: "basico", name: "Básico", m: 99.9, feats: ["Musculação livre", "Horário comercial", "Avaliação física inicial"] },
+    { id: "total", name: "Total", m: 139.9, hl: true, feats: ["Musculação em todos os horários", "Todas as aulas coletivas", "Avaliação física a cada 3 meses", "App de treino"] },
+    { id: "duo", name: "Duo", m: 229.9, feats: ["Plano Total para 2 pessoas", "Todas as aulas coletivas", "Um convidado por mês"] }
+  ];
+  let per = "m";
+  function renderPlans() {
+    $("#plans").innerHTML = PLANS.map((p) => { const v = per === "m" ? p.m : p.m * 0.8; return `<article class="plan ${p.hl ? "hl" : ""}">${p.hl ? '<span class="tag" style="align-self:flex-start">Mais escolhido</span>' : ""}<h3 class="h3">${p.name}</h3><span class="v">${money(v)}<small> /mês</small></span>${per === "a" ? `<small class="muted">Cobrança anual de ${money(v * 12)}</small>` : '<small class="muted">Sem fidelidade</small>'}<ul>${p.feats.map((f) => `<li>${f}</li>`).join("")}</ul><button class="btn ${p.hl ? "" : "btn-outline"}" type="button" data-plan="${p.id}">Matricular</button></article>`; }).join("");
+    $$("[data-plan]").forEach((b) => b.addEventListener("click", () => enroll(b.dataset.plan)));
+  }
+  $$("[data-per]").forEach((b) => b.addEventListener("click", () => { per = b.dataset.per; $$("[data-per]").forEach((x) => x.setAttribute("aria-pressed", x === b)); renderPlans(); }));
+  renderPlans();
+
+  function enroll(id) {
+    const p = PLANS.find((x) => x.id === id); const v = per === "m" ? p.m : p.m * 0.8;
+    const m = Kit.modal(`<h3 class="h3" style="margin-bottom:14px">Matrícula · plano ${p.name}</h3><div data-w></div>`, { width: 520 });
+    Kit.wizard($("[data-w]", m.body), {
+      finishLabel: "Confirmar matrícula",
+      steps: [
+        { title: "Seus dados", form: true, render: (s) => `<div class="fgrid">${Kit.field("nome", "Nome completo", { full: true, value: s.nome })}${Kit.field("tel", "WhatsApp", { type: "tel", value: s.tel })}${Kit.field("nasc", "Nascimento", { type: "date", value: s.nasc })}${Kit.field("turno", "Quando pretende treinar?", { type: "select", options: ["Manhã", "Tarde", "Noite"], full: true, value: s.turno })}</div><div class="notice">${Kit.icon("info")}<span>Demonstração: nenhum dado é enviado.</span></div>` },
+        { title: "Resumo", render: (s) => `<div class="summary"><div><span>Plano</span><b>${p.name} (${per === "m" ? "mensal" : "anual"})</b></div><div><span>Turno</span><b>${esc(s.turno)}</b></div><div class="total"><span>Valor</span><b>${money(v)}/mês</b></div></div><div class="notice" style="margin-top:14px">${Kit.icon("shield")}<span><b>Nenhum pagamento é processado.</b> Em um site real, o pagamento seria feito por Pix ou cartão em ambiente seguro.</span></div>` }
+      ],
+      onFinish: (s) => `<div class="success"><span class="ok">${Kit.icon("check")}</span><h3 class="h3">Bem-vindo, ${esc(s.nome.split(" ")[0])}!</h3><p class="muted">Sua matrícula simulada no plano ${p.name} foi registrada. Traga um documento na primeira visita.</p><button class="btn btn-block" type="button" data-close>Fechar</button></div>`
+    });
+  }
+
+  const WDN = ["Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
+  const MODS = ["Todas", "Funcional", "Spinning", "Yoga", "Muay thai", "HIIT"];
+  const T = { Funcional: "Prof. Marcos", Spinning: "Prof. Lívia", Yoga: "Prof. Helena", "Muay thai": "Prof. Caio", HIIT: "Prof. Renata" };
+  const BASE = [["06:30", "Funcional"], ["07:30", "Spinning"], ["12:00", "HIIT"], ["17:30", "Yoga"], ["18:30", "Muay thai"], ["19:30", "Spinning"], ["20:30", "Funcional"]];
+  const seats = {}; const booked = new Set(Kit.store.get("iron-booked", []));
+  let wd = Math.min(Math.max(new Date().getDay() - 1, 0), 5), mod = "Todas";
+  $("#days").innerHTML = WDN.map((d, i) => `<button class="chip" type="button" role="tab" aria-selected="${i === wd}" data-d="${i}">${d}</button>`).join("");
+  $("#mods").innerHTML = MODS.map((m, i) => `<button class="chip" type="button" aria-pressed="${i === 0}" data-m="${m}">${m}</button>`).join("");
+  function renderClasses() {
+    const list = BASE.filter((c, i) => (wd === 5 ? i < 3 : true) && (mod === "Todas" || c[1] === mod));
+    $("#classes").innerHTML = list.length ? list.map(([t, n]) => {
+      const k = wd + t + n; if (seats[k] == null) seats[k] = 3 + ((t.charCodeAt(1) + n.length + wd) % 12);
+      const mine = booked.has(k);
+      return `<div class="cl fade-in"><time>${t}</time><div><b>${n}</b><small>${T[n]} · 50 min</small></div><span class="left ${seats[k] <= 4 ? "low" : ""}">${seats[k]} vagas</span><button class="btn btn-sm ${mine ? "" : "btn-outline"}" type="button" data-k="${k}">${mine ? "Vaga reservada" : "Reservar vaga"}</button></div>`;
+    }).join("") : '<p class="muted">Nenhuma aula desta modalidade neste dia.</p>';
+    $$("[data-k]").forEach((b) => b.addEventListener("click", () => {
+      const k = b.dataset.k;
+      if (booked.has(k)) { booked.delete(k); seats[k]++; Kit.toast("Reserva cancelada"); } else { booked.add(k); seats[k]--; Kit.toast("Vaga reservada na aula"); }
+      Kit.store.set("iron-booked", [...booked]); renderClasses();
+    }));
+  }
+  $$("#days .chip").forEach((b) => b.addEventListener("click", () => { wd = +b.dataset.d; $$("#days .chip").forEach((x) => x.setAttribute("aria-selected", x === b)); renderClasses(); }));
+  $$("#mods .chip").forEach((b) => b.addEventListener("click", () => { mod = b.dataset.m; $$("#mods .chip").forEach((x) => x.setAttribute("aria-pressed", x === b)); renderClasses(); }));
+  renderClasses();
+
+  Kit.booking($("#booking"), {
+    serviceTitle: "Qual modalidade você quer experimentar?", serviceWord: "Modalidade",
+    services: ["Musculação", "Funcional", "Spinning", "Yoga", "Muay thai", "HIIT"].map((n) => ({ id: n, name: n, dur: "1 aula", price: "Grátis" })),
+    slots: ["07:00", "08:00", "12:00", "17:30", "18:30", "19:30", "20:30"], closed: [0],
+    finishLabel: "Agendar aula grátis", successTitle: "Aula experimental agendada!", successNote: "Venha com roupa confortável e uma garrafa de água."
+  });
+  const G = [["photo-1517836357463-d25dfeac3438", "Área de peso livre"], ["photo-1576678927484-cc907957088c", "Halteres"], ["photo-1593079831268-3381b0db4a77", "Esteiras"]];
+  $("#gallery").innerHTML = G.map(([id, c]) => `<button type="button" data-full="${id}" data-caption="${c}" aria-label="Ampliar: ${c}">${Kit.img(id, { w: 400, alt: c, sizes: "(max-width:640px) 50vw, 15vw" })}</button>`).join("");
+
+  $("#imcForm").addEventListener("submit", (e) => {
+    e.preventDefault(); if (!Kit.validate(e.target)) return;
+    const p = parseFloat($("#peso").value.replace(",", ".")), a = parseFloat($("#alt").value) / 100;
+    if (!(p > 20 && a > 1)) { Kit.toast("Confira peso e altura"); return; }
+    const imc = p / (a * a);
+    const c = imc < 18.5 ? "Abaixo do peso" : imc < 25 ? "Peso adequado" : imc < 30 ? "Sobrepeso" : "Obesidade";
+    const out = $("#imcOut"); out.innerHTML = `<b>${imc.toFixed(1).replace(".", ",")}</b>${c}<p class="muted" style="font-size:13px;margin-top:8px">Referência geral para adultos. Não substitui a avaliação de um profissional de saúde.</p>`; out.classList.add("show");
+  });
+  Kit.boot({ model: "Iron Fit", category: "Academia" });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Casa Nórdica · Loja virtual | Demonstração NUVORA WEB</title>
+<meta name="description" content="Loja virtual demonstrativa de decoração com vitrine, busca, filtros, página de produto, cálculo de frete, cupom, carrinho e checkout simulado. Criada pela NUVORA WEB.">
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#F6F4F0">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+<link rel="stylesheet" href="kit/kit.css">
+<style>
+:root{--bg:#F6F4F0;--surface:#FFFFFF;--surface-2:#E9E5DD;--ink:#22211F;--muted:#6E6A63;--line:rgba(34,33,31,.11);--accent:#2E4A3F;--on-accent:#fff;--accent-soft:rgba(46,74,63,.08);--nav-bg:rgba(246,244,240,.92);--font-h:"Manrope",system-ui,sans-serif;--h-weight:800;--h-spacing:-.04em;--radius:12px}
+.brand{font-size:21px}
+.brand .brand-mark{background:var(--accent);border-radius:50%}
+.searchbox{position:relative;flex:1;max-width:360px;margin-left:auto}
+.searchbox input{width:100%;height:44px;border-radius:999px;border:1px solid var(--line);background:var(--surface);padding:0 16px 0 42px}
+.searchbox .ic{position:absolute;left:14px;top:12px;color:var(--muted)}
+.nav .nav-links{margin-left:12px}
+.home-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:0;min-height:min(74vh,620px);background:var(--surface)}
+.home-hero .t{display:flex;flex-direction:column;justify-content:center;padding:clamp(28px,6vw,72px)}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.tile{position:relative;border-radius:var(--radius);overflow:hidden;aspect-ratio:3/4;color:#fff;text-decoration:none;display:block}
+.tile .photo{position:absolute;inset:0}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.6),transparent 55%)}
+.tile b{position:absolute;left:16px;bottom:14px;z-index:2;font-size:18px}
+.tile .photo img{transition:transform .6s}.tile:hover .photo img{transform:scale(1.06)}
+.shop{display:grid;grid-template-columns:240px minmax(0,1fr);gap:32px;align-items:start}
+.side{position:sticky;top:calc(var(--ribbon) + var(--nav-h) + 20px);display:grid;gap:22px}
+.side h4{font-size:14px;margin-bottom:10px}
+.side label{display:flex;gap:10px;align-items:center;padding:5px 0;font-size:15px;cursor:pointer}
+.side input[type=checkbox],.side input[type=radio]{accent-color:var(--accent);width:18px;height:18px}
+.gridp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 18px}
+.gridp .photo{aspect-ratio:1/1;background:var(--surface)}
+.add-q{margin-top:8px}
+.pdp{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:start}
+.pdp .main{aspect-ratio:1/1;border-radius:var(--radius)}
+.pdp h1{font-size:clamp(1.8rem,3vw,2.6rem)}
+.pdp .pr{font-size:28px;font-weight:800;margin:10px 0 4px;display:block}
+.ship{display:flex;gap:8px;margin-top:18px}
+.ship input{flex:1;height:46px;border-radius:10px;border:1px solid var(--line);padding:0 12px;background:var(--surface)}
+.ship-out{margin-top:10px;font-size:14px}
+.ship-out div{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)}
+.crumbs{font-size:14px;color:var(--muted);margin-bottom:18px}
+.crumbs a{text-decoration:none}
+.tabsx{margin-top:26px}
+.tabsx [role=tabpanel]{padding-top:14px;color:var(--muted);font-size:15px}
+.mobile-filters{display:none}
+.gridp.best{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:980px){.gridp.best{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:980px){.gridp{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:820px){.home-hero,.pdp{grid-template-columns:minmax(0,1fr)}.home-hero .photo{order:-1;min-height:280px}.shop{grid-template-columns:minmax(0,1fr)}.side{display:none;position:static}.side.open{display:grid}.mobile-filters{display:inline-flex}.searchbox{display:none}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#/inicio"><span class="brand-mark"></span>casa nórdica</a>
+    <nav class="nav-links" aria-label="Menu"><a href="#/inicio">Início</a><a href="#/loja">Loja</a><a href="#/sobre">Sobre</a></nav>
+    <label class="searchbox"><span class="sr-only">Buscar produtos</span><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input id="q" type="search" placeholder="Buscar produtos"></label>
+    <div class="nav-actions">
+      <button class="icon-btn" type="button" data-cart-open aria-label="Abrir carrinho"><svg class="ic" viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg><span class="badge-count" data-cart-count>0</span></button>
+      <button class="icon-btn burger" type="button" aria-label="Abrir menu" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div data-page="inicio" data-title="Início">
+    <section class="home-hero">
+      <div class="t"><span class="kicker">Nova coleção</span><h1 class="h1">Casa bonita, vida simples.</h1><p class="lead">Cerâmicas, luminárias e peças para mesa feitas para durar. Frete grátis acima de R$ 349.</p><div class="hero-actions"><a class="btn" href="#/loja">Comprar agora</a><a class="btn btn-outline" href="#/sobre">Nossa história</a></div></div>
+      <div data-img="photo-1759691555393-60cd5355d840" data-w="1200" data-sizes="(max-width:820px) 100vw, 55vw" data-alt="Sala moderna com sofá branco e quadro" data-eager></div>
+    </section>
+    <section class="section"><div class="wrap"><div class="sec-head"><h2 class="h2">Compre por categoria</h2></div><div class="tiles" id="tiles"></div></div></section>
+    <section class="section" style="padding-top:0"><div class="wrap"><div class="row" style="justify-content:space-between;margin-bottom:22px"><h2 class="h2">Mais vendidos</h2><a class="link" href="#/loja">Ver tudo</a></div><div class="gridp best" id="best"></div></div></section>
+  </div>
+
+  <div data-page="loja" data-title="Loja">
+    <section class="section" style="padding-top:36px"><div class="wrap">
+      <div class="row" style="justify-content:space-between;margin-bottom:20px"><div><h1 class="h2">Loja</h1><p class="muted" id="count"></p></div>
+        <div class="row"><button class="btn btn-sm btn-outline mobile-filters" type="button" id="toggleF">Filtros</button><label class="muted" style="font-size:14px">Ordenar <select id="sort" style="height:40px;border-radius:10px;border:1px solid var(--line);background:var(--surface);padding:0 10px"><option value="rel">Relevância</option><option value="asc">Menor preço</option><option value="desc">Maior preço</option><option value="az">A a Z</option></select></label></div></div>
+      <div class="shop">
+        <aside class="side" id="side" aria-label="Filtros">
+          <label class="searchbox" style="display:block;max-width:none;margin:0"><span class="sr-only">Buscar</span><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input id="q2" type="search" placeholder="Buscar"></label>
+          <div><h4>Categorias</h4><div id="catF"></div></div>
+          <div><h4>Preço</h4><label><input type="radio" name="pr" value="0" checked>Qualquer preço</label><label><input type="radio" name="pr" value="100">Até R$ 100</label><label><input type="radio" name="pr" value="250">Até R$ 250</label><label><input type="radio" name="pr" value="9999">Acima de R$ 250</label></div>
+          <button class="link" type="button" id="clearF" style="justify-self:start">Limpar filtros</button>
+        </aside>
+        <div><div class="gridp" id="grid" aria-live="polite"></div></div>
+      </div>
+    </div></section>
+  </div>
+
+  <div data-page="produto" data-title="Produto"><section class="section" style="padding-top:30px"><div class="wrap" id="pdp"></div></section></div>
+
+  <div data-page="sobre" data-title="Sobre">
+    <section class="section"><div class="wrap hero-split"><div><span class="kicker">Nossa história</span><h1 class="h2">Peças escolhidas uma a uma</h1><p class="lead">Trabalhamos com ateliês e pequenos produtores. Cada peça é embalada à mão e enviada para todo o Brasil.</p><div class="hero-actions"><a class="btn" href="#/loja">Conhecer a loja</a></div></div><div data-img="photo-1642689703534-e41f29622078" data-w="900" data-sizes="(max-width:820px) 100vw, 50vw" data-alt="Mesa com vasos e luminária"></div></div></section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div><b>casa nórdica</b><p>Loja virtual fictícia criada para demonstração.</p></div>
+    <div><b>Ajuda</b><ul><li><a href="#">Trocas e devoluções</a></li><li><a href="#">Prazos de entrega</a></li><li><a href="#">Política de privacidade</a></li></ul></div>
+    <div><b>Pagamento</b><p>Pix, cartão em até 3x e boleto (simulados nesta demonstração)</p></div>
+    <p class="copy">© <span data-year></span> Casa Nórdica · Marca fictícia para demonstração.</p>
+  </div>
+</footer>
+
+<script src="../assets/config.js"></script>
+<script src="kit/kit.js"></script>
+<script>
+(function () {
+  const { $, $$, money, esc, icon } = Kit;
+  const CATS = { ceramica: "Cerâmica", iluminacao: "Iluminação", mesa: "Mesa posta", moveis: "Móveis" };
+  const P = [
+    { id: 1, c: "ceramica", n: "Trio de vasos de barro", p: 189.9, img: "photo-1631125915902-d8abe9225ff2", tag: "Mais vendido" },
+    { id: 2, c: "ceramica", n: "Coleção de vasos neutros", p: 249.9, img: "photo-1597696929736-6d13bed8e6a8" },
+    { id: 3, c: "mesa", n: "Xícara com pires artesanal", p: 69.9, img: "photo-1605117012605-b68dedd4accc", tag: "Novo" },
+    { id: 4, c: "mesa", n: "Caneca branca fosca", p: 49.9, img: "photo-1590422749897-47036da0b0ff" },
+    { id: 5, c: "mesa", n: "Conjunto de tigelas e vaso", p: 159.9, img: "photo-1660721671073-e139688fa3cf" },
+    { id: 6, c: "mesa", n: "Pratos decorativos estampados", p: 129.9, img: "photo-1772135893721-b4f49f5e47d5" },
+    { id: 7, c: "iluminacao", n: "Luminária de mesa linho", p: 219.9, img: "photo-1517991104123-1d56a6e81ed9", tag: "Mais vendido" },
+    { id: 8, c: "iluminacao", n: "Luminária branca minimalista", p: 189.9, img: "photo-1580130281320-0ef0754f2bf7" },
+    { id: 9, c: "iluminacao", n: "Luminária de piso laranja", p: 459.9, img: "photo-1621177555630-b861919c864f" },
+    { id: 10, c: "iluminacao", n: "Luminária de cabeceira", p: 169.9, img: "photo-1611668190893-5131136df0a8" },
+    { id: 11, c: "moveis", n: "Poltrona amarela com madeira", p: 1290, img: "photo-1586023492125-27b2c045efd7", tag: "Novo" },
+    { id: 12, c: "moveis", n: "Estante decorada (kit)", p: 890, img: "photo-1617806265182-7b3f847f0b75" }
+  ];
+  const cart = Kit.cart({ id: "nordica", title: "Seu carrinho", mode: "checkout", coupon: { code: "NORDICA10", pct: 10 }, freeFrom: 349, openOnAdd: true, icon: "cart" });
+  const card = (p) => `<article class="fade-in"><a class="pcard" href="#/produto/${p.id}" style="text-decoration:none">${Kit.photo(p.img, { w: 520, alt: p.n, tag: p.tag, sizes: "(max-width:980px) 50vw, 25vw" })}<h3>${esc(p.n)}</h3><span class="muted" style="font-size:13px">${CATS[p.c]}</span><span class="price">${money(p.p)}</span></a><button class="btn btn-sm btn-outline btn-block add-q" type="button" data-add="${p.id}">Adicionar</button></article>`;
+  const bindAdd = (root) => $$("[data-add]", root).forEach((b) => b.addEventListener("click", () => { const p = P.find((x) => x.id === +b.dataset.add); cart.add({ id: "n" + p.id, name: p.n, price: p.p, img: p.img }); }));
+
+  const tileImg = { ceramica: "photo-1597696929736-6d13bed8e6a8", iluminacao: "photo-1517991104123-1d56a6e81ed9", mesa: "photo-1605117012605-b68dedd4accc", moveis: "photo-1586023492125-27b2c045efd7" };
+  $("#tiles").innerHTML = Object.entries(CATS).map(([k, v]) => `<a class="tile" href="#/loja" data-tc="${k}">${Kit.photo(tileImg[k], { w: 500, alt: v, sizes: "(max-width:980px) 50vw, 25vw" })}<b>${v}</b></a>`).join("");
+  $("#best").innerHTML = P.filter((p) => p.tag === "Mais vendido" || p.id === 3 || p.id === 11).slice(0, 4).map(card).join(""); bindAdd($("#best"));
+
+  const F = { cats: new Set(), max: 0, q: "", sort: "rel" };
+  $("#catF").innerHTML = Object.entries(CATS).map(([k, v]) => `<label><input type="checkbox" value="${k}">${v}</label>`).join("");
+  function renderShop() {
+    let list = P.filter((p) => (!F.cats.size || F.cats.has(p.c)) && (!F.q || p.n.toLowerCase().includes(F.q)) && (F.max === 0 ? true : F.max === 9999 ? p.p > 250 : p.p <= F.max));
+    if (F.sort === "asc") list.sort((a, b) => a.p - b.p); if (F.sort === "desc") list.sort((a, b) => b.p - a.p); if (F.sort === "az") list.sort((a, b) => a.n.localeCompare(b.n));
+    $("#count").textContent = `${list.length} ${list.length === 1 ? "produto" : "produtos"}${F.q ? ` para “${F.q}”` : ""}`;
+    $("#grid").innerHTML = list.length ? list.map(card).join("") : `<div class="empty" style="grid-column:1/-1">${icon("search")}<p>Nenhum produto encontrado.</p></div>`;
+    bindAdd($("#grid"));
+  }
+  $$("#catF input").forEach((c) => c.addEventListener("change", () => { c.checked ? F.cats.add(c.value) : F.cats.delete(c.value); renderShop(); }));
+  $$('input[name=pr]').forEach((r) => r.addEventListener("change", () => { F.max = +r.value; renderShop(); }));
+  $("#sort").addEventListener("change", (e) => { F.sort = e.target.value; renderShop(); });
+  $("#clearF").addEventListener("click", () => { F.cats.clear(); F.max = 0; F.q = ""; $$("#catF input").forEach((c) => (c.checked = false)); $('input[name=pr][value="0"]').checked = true; $("#q").value = $("#q2").value = ""; renderShop(); });
+  $("#toggleF").addEventListener("click", () => $("#side").classList.toggle("open"));
+  const search = (v) => { F.q = v.trim().toLowerCase(); renderShop(); if (!location.hash.startsWith("#/loja")) location.hash = "#/loja"; };
+  $("#q").addEventListener("input", (e) => { $("#q2").value = e.target.value; search(e.target.value); });
+  $("#q2").addEventListener("input", (e) => { $("#q").value = e.target.value; search(e.target.value); });
+  $$("[data-tc]").forEach((t) => t.addEventListener("click", () => { F.cats = new Set([t.dataset.tc]); $$("#catF input").forEach((c) => (c.checked = c.value === t.dataset.tc)); renderShop(); }));
+  renderShop();
+
+  function renderPdp() {
+    const m = location.hash.match(/^#\/produto\/(\d+)/); if (!m) return;
+    const p = P.find((x) => x.id === +m[1]); if (!p) { location.hash = "#/loja"; return; }
+    let qty = 1;
+    const rel = P.filter((x) => x.c === p.c && x.id !== p.id).slice(0, 3);
+    $("#pdp").innerHTML = `<p class="crumbs"><a href="#/inicio">Início</a> / <a href="#/loja">Loja</a> / ${CATS[p.c]}</p>
+      <div class="pdp">${Kit.photo(p.img, { w: 1000, alt: p.n, cls: "main", sizes: "(max-width:820px) 100vw, 55vw", eager: true })}
+      <div><span class="kicker">${CATS[p.c]}</span><h1>${esc(p.n)}</h1><span class="pr">${money(p.p)}</span><span class="muted">ou 3x de ${money(p.p / 3)} sem juros · 5% off no Pix</span>
+        <div class="row" style="margin-top:22px;flex-wrap:nowrap"><span class="qty"><button type="button" data-qd aria-label="Diminuir">−</button><span data-qv>1</span><button type="button" data-qi aria-label="Aumentar">+</button></span><button class="btn" type="button" data-buy style="flex:1">${icon("cart")}Adicionar ao carrinho</button></div>
+        <form class="ship" data-ship novalidate><label class="sr-only" for="cepx">CEP</label><input id="cepx" inputmode="numeric" placeholder="Calcular frete: digite o CEP" data-cep><button class="btn btn-outline btn-sm" type="submit" style="height:46px">Calcular</button></form><div class="ship-out" data-so></div>
+        <div class="tabsx"><div class="seg" role="tablist"><button type="button" role="tab" aria-pressed="true" data-t="0">Detalhes</button><button type="button" role="tab" aria-pressed="false" data-t="1">Medidas</button><button type="button" role="tab" aria-pressed="false" data-t="2">Cuidados</button></div>
+        <div role="tabpanel" data-tp>Peça selecionada pela curadoria da Casa Nórdica. Acabamento artesanal: pequenas variações tornam cada item único.</div></div></div></div>
+      ${rel.length ? `<div style="margin-top:56px"><h2 class="h3" style="margin-bottom:18px">Você também pode gostar</h2><div class="gridp">${rel.map(card).join("")}</div></div>` : ""}`;
+    const root = $("#pdp");
+    $("[data-qd]", root).addEventListener("click", () => { qty = Math.max(1, qty - 1); $("[data-qv]", root).textContent = qty; });
+    $("[data-qi]", root).addEventListener("click", () => { qty++; $("[data-qv]", root).textContent = qty; });
+    $("[data-buy]", root).addEventListener("click", () => cart.add({ id: "n" + p.id, name: p.n, price: p.p, img: p.img, qty }));
+    Kit.bindMasks(root);
+    $("[data-ship]", root).addEventListener("submit", (e) => { e.preventDefault(); const v = $("#cepx", root).value.replace(/\D/g, ""); const out = $("[data-so]", root);
+      if (v.length !== 8) { out.innerHTML = '<span style="color:#d92d4b">Digite um CEP com 8 números.</span>'; return; }
+      const d = 3 + (+v[0] % 5); out.innerHTML = `<div><span>Econômica · ${d + 3} a ${d + 6} dias úteis</span><b>${p.p >= 349 ? "Grátis" : money(18.9)}</b></div><div><span>Expressa · ${d - 2 < 1 ? 1 : d - 2} a ${d} dias úteis</span><b>${money(29.9)}</b></div><small class="muted">Valores simulados.</small>`; });
+    const TX = ["Peça selecionada pela curadoria da Casa Nórdica. Acabamento artesanal: pequenas variações tornam cada item único.", "Medidas aproximadas informadas na etiqueta da peça. Consulte nosso atendimento para dimensões exatas.", "Limpe com pano macio e seco. Evite produtos abrasivos e exposição direta ao sol por longos períodos."];
+    $$("[data-t]", root).forEach((b) => b.addEventListener("click", () => { $$("[data-t]", root).forEach((x) => x.setAttribute("aria-pressed", x === b)); $("[data-tp]", root).textContent = TX[b.dataset.t]; }));
+    bindAdd(root); Kit.hydrate(root);
+  }
+  addEventListener("hashchange", renderPdp); renderPdp();
+  Kit.boot({ model: "Casa Nórdica", category: "Loja virtual", router: "inicio" });
+})();
+</script>
+</body>
+</html>

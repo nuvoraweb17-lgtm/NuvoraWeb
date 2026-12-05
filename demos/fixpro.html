@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FixPro Reformas · Prestador de serviços | Demonstração NUVORA WEB</title>
+<meta name="description" content="Site demonstrativo de prestador de serviços com apresentação dos serviços, galeria de trabalhos, solicitação de orçamento e agendamento de visita técnica. Criado pela NUVORA WEB.">
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+<link rel="stylesheet" href="kit/kit.css">
+<style>
+:root{--bg:#FFFFFF;--surface:#F4F5F7;--surface-2:#E6E8EC;--ink:#18212C;--muted:#5E6875;--line:rgba(24,33,44,.11);--accent:#F26B1D;--on-accent:#fff;--accent-soft:rgba(242,107,29,.1);--nav-bg:rgba(255,255,255,.92);--font-h:"Manrope",system-ui,sans-serif;--h-weight:800;--h-spacing:-.035em;--radius:14px;--navy:#18212C}
+.brand .brand-mark{background:var(--navy);color:var(--accent)}
+.hero-full{min-height:min(80vh,680px);align-items:center}
+.hero-full::after{background:linear-gradient(90deg,rgba(24,33,44,.92) 35%,rgba(24,33,44,.35))}
+.hero-full .lead{color:#D9DEE5}
+.ticks{display:flex;flex-wrap:wrap;gap:10px 24px;margin-top:28px;font-size:15px;color:#D9DEE5}
+.ticks span{display:inline-flex;gap:8px;align-items:center}
+.ticks .ic{color:var(--accent)}
+.svcs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.svcs .card{display:flex;flex-direction:column;gap:10px}
+.svcs .ic{width:46px;height:46px;padding:11px;border-radius:12px;background:var(--accent-soft);color:var(--accent)}
+.svcs .card .row{margin-top:auto;justify-content:space-between}
+.steps4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:s;margin:0;padding:0;list-style:none}
+.steps4 li{counter-increment:s;padding:22px;border-radius:var(--radius);background:#fff;border:1px solid var(--line)}
+.steps4 li::before{content:counter(s);display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--navy);color:#fff;font-weight:800;margin-bottom:12px}
+.steps4 b{display:block;margin-bottom:4px}
+.steps4 p{color:var(--muted);font-size:14.5px}
+.gallery button{position:relative}
+.gallery button span{position:absolute;left:10px;bottom:10px;padding:4px 10px;border-radius:999px;background:rgba(24,33,44,.8);color:#fff;font-size:12px;font-weight:600}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.panel{padding:28px;border-radius:var(--radius);border:1px solid var(--line);background:#fff;box-shadow:0 24px 50px -34px rgba(24,33,44,.45)}
+.files{font-size:13.5px;color:var(--muted);margin-top:6px}
+@media (max-width:900px){.svcs{grid-template-columns:repeat(2,minmax(0,1fr))}.steps4{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.svcs,.steps4{grid-template-columns:minmax(0,1fr)}.panel{padding:18px}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#inicio"><span class="brand-mark"><svg class="ic" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span>FixPro</a>
+    <nav class="nav-links" aria-label="Menu"><a href="#servicos">Serviços</a><a href="#trabalhos">Trabalhos</a><a href="#orcamento">Orçamento</a><a href="#visita">Visita técnica</a></nav>
+    <div class="nav-actions">
+      <a class="btn btn-sm cta-desk" href="#orcamento">Pedir orçamento</a>
+      <button class="icon-btn burger" type="button" aria-label="Abrir menu" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero-full" id="inicio">
+    <div data-img="photo-1505798577917-a65157d3320a" data-w="1600" data-alt="Profissional usando serra de esquadria" data-eager></div>
+    <div class="wrap">
+      <span class="kicker">Reformas e manutenção residencial</span>
+      <h1 class="h1" style="max-width:14ch">Reforma sem dor de cabeça, do orçamento à entrega.</h1>
+      <p class="lead">Elétrica, hidráulica, pintura, pisos e marcenaria com equipe própria. Envie fotos do que precisa e receba o orçamento.</p>
+      <div class="hero-actions"><a class="btn" href="#orcamento">Pedir orçamento grátis</a><a class="btn btn-outline" href="#trabalhos" style="color:#fff">Ver trabalhos</a></div>
+      <div class="ticks"><span><svg class="ic" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Visita técnica agendada</span><span><svg class="ic" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Orçamento por escrito</span><span><svg class="ic" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Garantia do serviço</span></div>
+    </div>
+  </section>
+
+  <section class="section" id="servicos">
+    <div class="wrap">
+      <div class="sec-head"><span class="kicker">Serviços</span><h2 class="h2">O que fazemos</h2></div>
+      <div class="svcs" id="svcs"></div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap">
+      <div class="sec-head"><span class="kicker">Como funciona</span><h2 class="h2">Quatro passos até a obra pronta</h2></div>
+      <ol class="steps4"><li><b>Pedido</b><p>Você descreve o serviço e envia fotos pelo site.</p></li><li><b>Visita técnica</b><p>Medimos e avaliamos no local, no horário que você escolher.</p></li><li><b>Orçamento</b><p>Proposta por escrito com prazo e materiais.</p></li><li><b>Execução</b><p>Equipe própria, obra limpa e garantia.</p></li></ol>
+    </div>
+  </section>
+
+  <section class="section" id="trabalhos">
+    <div class="wrap">
+      <div class="sec-head"><span class="kicker">Galeria</span><h2 class="h2">Trabalhos realizados</h2><p class="lead">Fotos ilustrativas usadas nesta demonstração.</p></div>
+      <div class="chips scroll" role="group" aria-label="Filtrar trabalhos" data-filter-group="#works > button" style="margin-bottom:20px">
+        <button class="chip" type="button" data-filter="all" aria-pressed="true">Todos</button><button class="chip" type="button" data-filter="cozinha" aria-pressed="false">Cozinhas</button><button class="chip" type="button" data-filter="banheiro" aria-pressed="false">Banheiros</button><button class="chip" type="button" data-filter="pintura" aria-pressed="false">Pintura</button><button class="chip" type="button" data-filter="piso" aria-pressed="false">Pisos</button>
+      </div>
+      <div class="gallery" id="works"></div>
+    </div>
+  </section>
+
+  <section class="section alt" id="orcamento">
+    <div class="wrap two">
+      <div><span class="kicker">Orçamento</span><h2 class="h2">Peça seu orçamento</h2><p class="lead">Conte o que precisa em poucas etapas. Respondemos em até 1 dia útil.</p>
+        <div data-img="photo-1599619585752-c3edb42a414c" data-w="800" data-sizes="(max-width:900px) 100vw, 45vw" data-alt="Rolo de pintura na bandeja de tinta" style="margin-top:26px;border-radius:14px;aspect-ratio:16/10"></div></div>
+      <div class="panel" id="quote"></div>
+    </div>
+  </section>
+
+  <section class="section" id="visita">
+    <div class="wrap two">
+      <div><span class="kicker">Visita técnica</span><h2 class="h2">Agende uma visita</h2><p class="lead">Um técnico vai até você para medir e avaliar. A visita é gratuita na nossa área de atendimento.</p></div>
+      <div class="panel" id="booking"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div><b>FixPro Reformas</b><p>Atendimento em toda a região (dados fictícios)</p><p>WhatsApp (00) 00000-0000</p></div>
+    <div><b>Horário</b><p>Segunda a sexta, 8h às 18h<br>Sábado, 8h às 12h</p></div>
+    <div><b>Links</b><ul><li><a href="#servicos">Serviços</a></li><li><a href="#orcamento">Orçamento</a></li></ul></div>
+    <p class="copy">© <span data-year></span> FixPro · Marca fictícia para demonstração.</p>
+  </div>
+</footer>
+
+<script src="../assets/config.js"></script>
+<script src="kit/kit.js"></script>
+<script>
+(function () {
+  const { $, $$, esc, icon } = Kit;
+  const SV = [
+    { id: "eletrica", n: "Elétrica", d: "Tomadas, quadros, iluminação e troca de fiação.", ic: "fire", p: "a partir de R$ 120" },
+    { id: "hidraulica", n: "Hidráulica", d: "Vazamentos, registros, louças e aquecedores.", ic: "tool", p: "a partir de R$ 120" },
+    { id: "pintura", n: "Pintura", d: "Interna e externa, textura e massa corrida.", ic: "sparkle", p: "orçamento por m²" },
+    { id: "pisos", n: "Pisos e revestimentos", d: "Porcelanato, vinílico e rejuntamento.", ic: "ruler", p: "orçamento por m²" },
+    { id: "marcenaria", n: "Marcenaria", d: "Móveis planejados, portas e ajustes.", ic: "home", p: "sob medida" },
+    { id: "reforma", n: "Reforma completa", d: "Cozinhas e banheiros do projeto à entrega.", ic: "building", p: "sob consulta" }
+  ];
+  $("#svcs").innerHTML = SV.map((s) => `<article class="card">${icon(s.ic)}<h3>${s.n}</h3><p>${s.d}</p><div class="row"><span class="muted" style="font-size:14px">${s.p}</span><button class="btn btn-sm btn-outline" type="button" data-q="${s.id}">Orçar</button></div></article>`).join("");
+  const W = [["photo-1502005097973-6a7082348e28", "cozinha", "Cozinha planejada"], ["photo-1584622650111-993a426fbf0a", "banheiro", "Banheiro reformado"], ["photo-1599619585752-c3edb42a414c", "pintura", "Pintura interna"], ["photo-1731168273756-e02cae42265b", "piso", "Corte de porcelanato"], ["photo-1618832515490-e181c4794a45", "cozinha", "Cozinha em obra"], ["photo-1554995207-c18c203602cb", "pintura", "Sala finalizada"], ["photo-1523413363574-c30aa1c2a516", "pintura", "Acabamento de parede"], ["photo-1634586648651-f1fb9ec10d90", "piso", "Preparação do contrapiso"], ["photo-1482731215275-a1f151646268", "pintura", "Pintura de teto"]];
+  $("#works").innerHTML = W.map(([id, c, t]) => `<button type="button" data-cat="${c}" data-full="${id}" data-caption="${t}" aria-label="Ampliar: ${t}">${Kit.img(id, { w: 500, alt: t, sizes: "(max-width:640px) 50vw, 33vw" })}<span>${t}</span></button>`).join("");
+
+  const proto = () => "FX-" + String(Math.floor(Math.random() * 90000) + 10000);
+  const qz = Kit.wizard($("#quote"), {
+    finishLabel: "Enviar pedido de orçamento",
+    initial: () => ({ urg: "Nas próximas semanas" }),
+    steps: [
+      { title: "Qual serviço você precisa?", render: (s) => `<div class="opts">${SV.map((x) => Kit.opt(`data-id="${x.id}"`, x.n, x.d, "", s.svc === x.id)).join("")}</div>`, bind: (b, s) => Kit.pick(b, ".opt", (x) => { s.svc = x.dataset.id; }), valid: (s) => (s.svc ? true : "Escolha um serviço.") },
+      { title: "Conte os detalhes", form: true, render: (s) => `${Kit.field("desc", "Descreva o serviço", { type: "textarea", value: s.desc, ph: "Ex.: trocar 6 tomadas e instalar 2 luminárias na sala" })}
+          <div class="label" style="margin-bottom:8px">Para quando?</div><div class="opts" data-u>${["Urgente (até 48h)", "Nas próximas semanas", "Só estou pesquisando"].map((u) => Kit.opt(`data-u="${u}"`, u, "", "", s.urg === u)).join("")}</div>
+          <div class="field" style="margin-top:14px"><label for="fotos">Fotos do local <span class="muted">(opcional)</span></label><input id="fotos" type="file" accept="image/*" multiple style="padding:12px;height:auto"><span class="files" data-files>${s.files ? esc(s.files) : "As fotos não são enviadas nesta demonstração."}</span></div>`,
+        bind: (b, s) => { Kit.pick(b, "[data-u] .opt", (x) => { s.urg = x.dataset.u; }); $("#fotos", b).addEventListener("change", (e) => { s.files = [...e.target.files].map((f) => f.name).join(", ") || ""; $("[data-files]", b).textContent = s.files ? `Selecionadas: ${s.files}` : ""; }); } },
+      { title: "Seus dados e endereço", form: true, render: (s) => `<div class="fgrid">${Kit.field("nome", "Nome", { value: s.nome })}${Kit.field("tel", "WhatsApp", { type: "tel", value: s.tel })}${Kit.field("cep", "CEP", { cep: true, value: s.cep })}${Kit.field("bairro", "Bairro", { value: s.bairro })}</div><div class="notice">${icon("info")}<span>Demonstração: nenhum dado é enviado.</span></div>` },
+      { title: "Confira seu pedido", render: (s) => `<div class="summary"><div><span>Serviço</span><b>${esc(SV.find((x) => x.id === s.svc).n)}</b></div><div><span>Prazo</span><b>${esc(s.urg)}</b></div><div><span>Local</span><b>${esc(s.bairro)} · ${esc(s.cep)}</b></div><div><span>Contato</span><b>${esc(s.nome)}</b></div></div><p class="muted" style="margin-top:12px;font-size:14.5px">“${esc(s.desc)}”</p>` }
+    ],
+    onFinish: (s) => `<div class="success"><span class="ok">${icon("check")}</span><h3 class="h3">Pedido ${proto()} recebido!</h3><p class="muted">${esc(s.nome.split(" ")[0])}, em um site real a FixPro responderia pelo WhatsApp em até 1 dia útil.</p><div class="notice" style="text-align:left">${icon("info")}<span><b>Orçamento simulado.</b> Nenhuma solicitação foi enviada.</span></div><button class="btn btn-outline" type="button" data-restart>Fazer outro pedido</button></div>`
+  });
+  $$("[data-q]").forEach((b) => b.addEventListener("click", () => { qz.state.svc = b.dataset.q; qz.go(1); document.getElementById("orcamento").scrollIntoView({ behavior: "smooth" }); }));
+
+  Kit.booking($("#booking"), {
+    serviceTitle: "Motivo da visita", serviceWord: "Visita para",
+    services: SV.map((x) => ({ id: x.id, name: x.n, price: "Grátis" })),
+    staff: [{ id: "t1", name: "Carlos Mendes", role: "Elétrica e hidráulica", g: "linear-gradient(135deg,#F26B1D,#B04A10)" }, { id: "t2", name: "Paulo Henrique", role: "Pisos, pintura e acabamento", g: "linear-gradient(135deg,#3B4B5E,#18212C)" }],
+    staffTitle: "Técnico responsável", staffWord: "Técnico",
+    slots: ["08:00", "09:30", "11:00", "13:30", "15:00", "16:30"], closed: [0], days: 12,
+    extraFields: [{ name: "end", label: "Endereço da visita", full: true }],
+    finishLabel: "Agendar visita", successTitle: "Visita técnica agendada!", successNote: "O técnico avisará pelo WhatsApp quando estiver a caminho."
+  });
+  Kit.boot({ model: "FixPro Reformas", category: "Prestador de serviços" });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Casa Prime Imóveis · Imobiliária | Demonstração NUVORA WEB</title>
+<meta name="description" content="Site demonstrativo de imobiliária com busca por filtros, fichas de imóveis com galeria, simulador de financiamento e agendamento de visitas. Criado pela NUVORA WEB.">
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#F7F5F1">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+<link rel="stylesheet" href="kit/kit.css">
+<style>
+:root{--bg:#F7F5F1;--surface:#FFFFFF;--surface-2:#ECE7DE;--ink:#132235;--muted:#5E6B7A;--line:rgba(19,34,53,.11);--accent:#1F3A5F;--on-accent:#fff;--accent-soft:rgba(31,58,95,.08);--nav-bg:rgba(247,245,241,.9);--font-h:"Manrope",system-ui,sans-serif;--h-weight:800;--h-spacing:-.035em;--radius:18px;--gold:#C8A76A}
+.brand .brand-mark{background:var(--accent);color:var(--gold)}
+.hero-full{min-height:min(80vh,700px);align-items:center}
+.hero-full::after{background:linear-gradient(180deg,rgba(19,34,53,.35),rgba(19,34,53,.75))}
+.hero-full .lead{color:#E6ECF3}
+.search{margin-top:30px;padding:18px;border-radius:20px;background:var(--surface);color:var(--ink);box-shadow:0 30px 60px -30px rgba(0,0,0,.6);display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) auto;gap:12px;align-items:end}
+.search .field{margin:0}
+.search .field select{height:48px}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:22px}
+.filters{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.range{display:flex;align-items:center;gap:10px;font-size:14px}
+.range input{accent-color:var(--accent);width:180px}
+.listing{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.home{background:var(--surface);border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+.home:hover{transform:translateY(-4px);box-shadow:0 26px 50px -30px rgba(19,34,53,.5)}
+.home .photo{aspect-ratio:4/3}
+.home .photo img{transition:transform .6s}
+.home:hover .photo img{transform:scale(1.05)}
+.home .fav{position:absolute;right:12px;top:12px;z-index:2;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.92);display:grid;place-items:center;cursor:pointer}
+.home .fav[aria-pressed="true"] .ic{fill:#E0475B;color:#E0475B}
+.home .b{padding:18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.home .pr{font-size:22px;font-weight:800;letter-spacing:-.02em}
+.home .pr small{font-size:14px;font-weight:500;color:var(--muted)}
+.specs{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px;color:var(--muted);margin-top:4px}
+.specs span{display:inline-flex;align-items:center;gap:5px}
+.specs .ic{width:16px;height:16px}
+.home .btn{margin-top:12px}
+.pd-main{aspect-ratio:16/9;border-radius:16px}
+.thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0 18px}
+.thumbs button{padding:0;border:2px solid transparent;border-radius:10px;overflow:hidden;cursor:pointer;aspect-ratio:4/3;background:var(--surface-2)}
+.thumbs button[aria-pressed="true"]{border-color:var(--accent)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.pd-head{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-start}
+.feats{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.feats span{padding:6px 12px;border-radius:999px;background:var(--accent-soft);font-size:13.5px}
+.sim-out{margin-top:6px;padding:18px;border-radius:14px;background:var(--accent);color:#fff}
+.sim-out b{display:block;font-size:30px;letter-spacing:-.02em}
+.sell{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.sell .photo{border-radius:var(--radius);aspect-ratio:4/3}
+@media (max-width:980px){.listing{grid-template-columns:repeat(2,minmax(0,1fr))}.search{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.search .seg,.search .btn{grid-column:1/-1}}
+@media (max-width:640px){.listing{grid-template-columns:minmax(0,1fr)}.search{grid-template-columns:minmax(0,1fr)}.sell{grid-template-columns:minmax(0,1fr)}.range input{width:140px}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#inicio"><span class="brand-mark"><svg class="ic" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M9 22V12h6v10"/></svg></span>Casa Prime</a>
+    <nav class="nav-links" aria-label="Menu"><a href="#imoveis" data-mode="venda">Comprar</a><a href="#imoveis" data-mode="aluguel">Alugar</a><a href="#anuncie">Anunciar imóvel</a></nav>
+    <div class="nav-actions">
+      <button class="icon-btn" type="button" id="favBtn" aria-label="Ver favoritos"><svg class="ic" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg><span class="badge-count" id="favCount">0</span></button>
+      <button class="icon-btn burger" type="button" aria-label="Abrir menu" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero-full" id="inicio">
+    <div data-img="photo-1613977257363-707ba9348227" data-w="1600" data-alt="Casa moderna branca com piscina" data-eager></div>
+    <div class="wrap">
+      <span class="kicker" style="color:var(--gold)">Imóveis selecionados</span>
+      <h1 class="h1" style="max-width:15ch">Encontre o lugar certo para a próxima fase.</h1>
+      <p class="lead">Casas e apartamentos para comprar ou alugar, com fotos, ficha completa e visita agendada pelo site.</p>
+      <form class="search" id="search">
+        <div class="seg" role="group" aria-label="Finalidade"><button type="button" data-m="venda" aria-pressed="true">Comprar</button><button type="button" data-m="aluguel" aria-pressed="false">Alugar</button></div>
+        <div class="field"><label for="sTipo">Tipo</label><select id="sTipo"><option value="">Todos</option><option>Casa</option><option>Apartamento</option><option>Cobertura</option></select></div>
+        <div class="field"><label for="sBairro">Bairro</label><select id="sBairro"><option value="">Todos</option></select></div>
+        <div class="field"><label for="sQ">Quartos</label><select id="sQ"><option value="0">Qualquer</option><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option></select></div>
+        <button class="btn" type="submit"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>Buscar</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="section" id="imoveis">
+    <div class="wrap">
+      <div class="toolbar">
+        <div><h2 class="h2" id="resTitle">Imóveis à venda</h2><p class="muted" id="resCount"></p></div>
+        <div class="filters">
+          <label class="range"><span>Até <b id="maxOut"></b></span><input type="range" id="max" aria-label="Preço máximo"></label>
+          <label class="muted" style="font-size:14px">Ordenar <select id="sort" style="height:40px;border-radius:10px;border:1px solid var(--line);background:var(--surface);padding:0 10px"><option value="rel">Relevância</option><option value="asc">Menor preço</option><option value="desc">Maior preço</option><option value="area">Maior área</option></select></label>
+        </div>
+      </div>
+      <div class="listing" id="listing" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="section alt" id="anuncie" style="background:var(--surface-2)">
+    <div class="wrap sell">
+      <div data-img="photo-1484154218962-a197022b5858" data-w="900" data-sizes="(max-width:640px) 100vw, 50vw" data-alt="Cozinha planejada moderna"></div>
+      <div><span class="kicker">Proprietário</span><h2 class="h2">Quer vender ou alugar seu imóvel?</h2><p class="lead" style="margin-bottom:20px">Fazemos a avaliação, as fotos e a divulgação. Deixe seus dados e um corretor entra em contato.</p>
+        <form id="sellForm" novalidate class="fgrid"></form></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div><b>Casa Prime Imóveis</b><p>Av. Atlântica, 900 (endereço fictício)</p><p>Registro profissional: dado fictício para demonstração.</p></div>
+    <div><b>Imóveis</b><ul><li><a href="#imoveis" data-mode="venda">Comprar</a></li><li><a href="#imoveis" data-mode="aluguel">Alugar</a></li></ul></div>
+    <div><b>Contato</b><p>WhatsApp (00) 00000-0000</p></div>
+    <p class="copy">© <span data-year></span> Casa Prime · Marca fictícia. Imóveis, valores e fotos meramente ilustrativos.</p>
+  </div>
+</footer>
+
+<script src="../assets/config.js"></script>
+<script src="kit/kit.js"></script>
+<script>
+(function () {
+  const { $, $$, money, esc, icon } = Kit;
+  const INT = ["photo-1522708323590-d24dbb6b0267", "photo-1560448204-e02f11c3d0e2", "photo-1484154218962-a197022b5858", "photo-1512918728675-ed5a9ecdebfd", "photo-1584622650111-993a426fbf0a", "photo-1583847268964-b28dc8f51f92"];
+  const H = [
+    { id: 1, m: "venda", tipo: "Casa", t: "Casa moderna com piscina", bairro: "Jardim Europa", price: 1850000, q: 4, b: 3, v: 3, a: 320, img: "photo-1613977257363-707ba9348227", f: ["Piscina", "Área gourmet", "Energia solar", "Jardim"] },
+    { id: 2, m: "aluguel", tipo: "Apartamento", t: "Apartamento 2 quartos mobiliado", bairro: "Centro", price: 2800, q: 2, b: 1, v: 1, a: 68, img: "photo-1522708323590-d24dbb6b0267", f: ["Mobiliado", "Portaria 24h", "Academia"] },
+    { id: 3, m: "venda", tipo: "Casa", t: "Casa térrea com quintal", bairro: "Vila Nova", price: 690000, q: 3, b: 2, v: 2, a: 160, img: "photo-1564703048291-bcf7f001d83d", f: ["Quintal", "Churrasqueira", "Rua tranquila"] },
+    { id: 4, m: "venda", tipo: "Cobertura", t: "Cobertura com vista", bairro: "Beira-Mar", price: 1290000, q: 3, b: 3, v: 2, a: 180, img: "photo-1757524503555-b62633f47670", f: ["Vista para o mar", "Lareira", "Terraço"] },
+    { id: 5, m: "aluguel", tipo: "Apartamento", t: "Studio perto do metrô", bairro: "Centro", price: 1900, q: 1, b: 1, v: 0, a: 38, img: "photo-1502672260266-1c1ef2d93688", f: ["Mobiliado", "Aceita pet", "Lavanderia"] },
+    { id: 6, m: "aluguel", tipo: "Casa", t: "Sobrado em condomínio", bairro: "Jardim Europa", price: 4500, q: 3, b: 3, v: 2, a: 210, img: "photo-1580587771525-78b9dba3b914", f: ["Condomínio fechado", "Piscina", "Playground"] },
+    { id: 7, m: "venda", tipo: "Apartamento", t: "Apartamento 3 quartos com varanda", bairro: "Bela Vista", price: 780000, q: 3, b: 2, v: 2, a: 98, img: "photo-1583847268964-b28dc8f51f92", f: ["Varanda gourmet", "Lazer completo"] },
+    { id: 8, m: "venda", tipo: "Casa", t: "Casa contemporânea na serra", bairro: "Alto da Serra", price: 2400000, q: 5, b: 5, v: 4, a: 420, img: "photo-1748063578185-3d68121b11ff", f: ["Vista panorâmica", "Home office", "Adega", "Spa"] }
+  ];
+  const favs = new Set(Kit.store.get("prime-favs", []));
+  const S = { m: "venda", tipo: "", bairro: "", q: 0, max: null, sort: "rel", onlyFav: false };
+  $("#sBairro").innerHTML += [...new Set(H.map((h) => h.bairro))].map((b) => `<option>${b}</option>`).join("");
+  const fmt = (h) => h.m === "aluguel" ? `${money(h.price)} <small>/mês</small>` : money(h.price);
+  function setRange() {
+    const list = H.filter((h) => h.m === S.m); const max = Math.max(...list.map((h) => h.price)); const min = Math.min(...list.map((h) => h.price));
+    const r = $("#max"); r.min = min; r.max = max; r.step = S.m === "venda" ? 10000 : 100; r.value = max; S.max = max; $("#maxOut").textContent = money(max).replace(",00", "");
+  }
+  function render() {
+    let list = H.filter((h) => (S.onlyFav ? favs.has(h.id) : h.m === S.m && (!S.tipo || h.tipo === S.tipo) && (!S.bairro || h.bairro === S.bairro) && h.q >= S.q && h.price <= S.max));
+    if (S.sort === "asc") list.sort((a, b) => a.price - b.price); if (S.sort === "desc") list.sort((a, b) => b.price - a.price); if (S.sort === "area") list.sort((a, b) => b.a - a.a);
+    $("#resTitle").textContent = S.onlyFav ? "Seus favoritos" : S.m === "venda" ? "Imóveis à venda" : "Imóveis para alugar";
+    $("#resCount").textContent = `${list.length} ${list.length === 1 ? "imóvel encontrado" : "imóveis encontrados"}`;
+    $("#listing").innerHTML = list.length ? list.map((h) => `<article class="home fade-in"><div style="position:relative"><button class="fav" type="button" data-fav="${h.id}" aria-pressed="${favs.has(h.id)}" aria-label="Favoritar">${icon("heart")}</button>${Kit.photo(h.img, { w: 640, alt: h.t, tag: h.m === "venda" ? "Venda" : "Aluguel", sizes: "(max-width:640px) 100vw, (max-width:980px) 50vw, 33vw" })}</div>
+      <div class="b"><span class="muted" style="font-size:13.5px">${esc(h.tipo)} · ${esc(h.bairro)}</span><h3 class="h3" style="font-size:1.1rem">${esc(h.t)}</h3><span class="pr">${fmt(h)}</span>
+      <div class="specs"><span>${icon("bed")}${h.q} qto${h.q > 1 ? "s" : ""}</span><span>${icon("bath")}${h.b} banh.</span><span>${icon("car")}${h.v} vaga${h.v === 1 ? "" : "s"}</span><span>${icon("ruler")}${h.a} m²</span></div>
+      <button class="btn btn-sm btn-outline" type="button" data-h="${h.id}">Ver detalhes</button></div></article>`).join("")
+      : `<div class="empty" style="grid-column:1/-1">${icon("search")}<p>Nenhum imóvel com esses filtros. Tente ampliar a busca.</p><button class="btn btn-sm" type="button" id="clear">Limpar filtros</button></div>`;
+    $$("[data-h]").forEach((b) => b.addEventListener("click", () => open(+b.dataset.h)));
+    $$("[data-fav]").forEach((b) => b.addEventListener("click", () => toggleFav(+b.dataset.fav, b)));
+    const c = $("#clear"); if (c) c.addEventListener("click", () => { S.tipo = S.bairro = ""; S.q = 0; S.onlyFav = false; $("#sTipo").value = ""; $("#sBairro").value = ""; $("#sQ").value = "0"; setRange(); render(); });
+    $("#favCount").textContent = favs.size; $("#favCount").classList.toggle("show", favs.size > 0);
+  }
+  function toggleFav(id, b) { favs.has(id) ? favs.delete(id) : favs.add(id); Kit.store.set("prime-favs", [...favs]); if (b) b.setAttribute("aria-pressed", favs.has(id)); Kit.toast(favs.has(id) ? "Imóvel salvo nos favoritos" : "Removido dos favoritos"); $("#favCount").textContent = favs.size; $("#favCount").classList.toggle("show", favs.size > 0); if (S.onlyFav) render(); }
+  function setMode(m) { S.m = m; S.onlyFav = false; $$("[data-m]").forEach((x) => x.setAttribute("aria-pressed", x.dataset.m === m)); setRange(); render(); }
+  $$("[data-m]").forEach((b) => b.addEventListener("click", () => setMode(b.dataset.m)));
+  $$("[data-mode]").forEach((a) => a.addEventListener("click", () => setMode(a.dataset.mode)));
+  $("#search").addEventListener("submit", (e) => { e.preventDefault(); S.tipo = $("#sTipo").value; S.bairro = $("#sBairro").value; S.q = +$("#sQ").value; S.onlyFav = false; render(); document.getElementById("imoveis").scrollIntoView({ behavior: "smooth" }); });
+  $("#max").addEventListener("input", (e) => { S.max = +e.target.value; $("#maxOut").textContent = money(S.max).replace(",00", ""); render(); });
+  $("#sort").addEventListener("change", (e) => { S.sort = e.target.value; render(); });
+  $("#favBtn").addEventListener("click", () => { S.onlyFav = true; render(); document.getElementById("imoveis").scrollIntoView({ behavior: "smooth" }); if (!favs.size) Kit.toast("Toque no coração de um imóvel para salvá-lo"); });
+
+  function open(id) {
+    const h = H.find((x) => x.id === id);
+    const pics = [h.img, ...INT.filter((x) => x !== h.img).slice((id % 3), (id % 3) + 3)];
+    const m = Kit.modal(`<div class="pd-main" data-main>${Kit.img(pics[0], { w: 1100, alt: h.t, sizes: "(max-width:640px) 100vw, 820px" })}</div>
+      <div class="thumbs">${pics.map((p, i) => `<button type="button" data-p="${p}" aria-pressed="${i === 0}" aria-label="Foto ${i + 1}">${Kit.img(p, { w: 240, alt: "" })}</button>`).join("")}</div>
+      <div class="pd-head"><div><span class="muted">${esc(h.tipo)} · ${esc(h.bairro)} · código CP${String(h.id).padStart(4, "0")}</span><h2 class="h2" style="font-size:1.8rem;margin-top:4px">${esc(h.t)}</h2></div><span class="pr" style="font-size:26px;font-weight:800">${fmt(h)}</span></div>
+      <div class="specs" style="font-size:15px;margin-top:10px"><span>${icon("bed")}${h.q} quartos</span><span>${icon("bath")}${h.b} banheiros</span><span>${icon("car")}${h.v} vagas</span><span>${icon("ruler")}${h.a} m²</span></div>
+      <div class="feats">${h.f.map((x) => `<span>${esc(x)}</span>`).join("")}</div>
+      <p class="muted">Imóvel ${h.tipo === "Apartamento" ? "bem iluminado, com planta funcional" : "amplo, com ambientes integrados"} e acabamento de qualidade. Localizado em ${esc(h.bairro)}, perto de comércio, escolas e transporte.</p>
+      <div class="row" style="margin-top:20px"><button class="btn" type="button" data-visit>${icon("calendar")}Agendar visita</button>${h.m === "venda" ? `<button class="btn btn-outline" type="button" data-sim>Simular financiamento</button>` : ""}<button class="btn btn-outline" type="button" data-favm aria-pressed="${favs.has(h.id)}">${icon("heart")}${favs.has(h.id) ? "Salvo" : "Salvar"}</button></div>
+      <div data-extra style="margin-top:22px"></div>`, { width: 860, label: h.t });
+    const b = m.body;
+    $$("[data-p]", b).forEach((t) => t.addEventListener("click", () => { $$("[data-p]", b).forEach((x) => x.setAttribute("aria-pressed", x === t)); $("[data-main]", b).innerHTML = Kit.img(t.dataset.p, { w: 1100, alt: h.t, sizes: "(max-width:640px) 100vw, 820px" }); }));
+    $("[data-favm]", b).addEventListener("click", (e) => { toggleFav(h.id); e.currentTarget.innerHTML = icon("heart") + (favs.has(h.id) ? "Salvo" : "Salvar"); render(); });
+    $("[data-visit]", b).addEventListener("click", () => {
+      const ex = $("[data-extra]", b);
+      Kit.wizard(ex, {
+        finishLabel: "Confirmar visita",
+        steps: [Kit.dateTimeStep({ title: "Quando você quer visitar?", slots: ["09:00", "10:00", "11:00", "14:00", "15:00", "16:00", "17:00"], closed: [0], days: 10, seed: () => "h" + h.id }),
+          { title: "Seus dados", form: true, render: (s) => `<div class="fgrid">${Kit.field("nome", "Nome", { value: s.nome })}${Kit.field("tel", "WhatsApp", { type: "tel", value: s.tel })}</div><div class="notice">${icon("info")}<span>Demonstração: nenhum dado é enviado.</span></div>` }],
+        onFinish: (s) => `<div class="success"><span class="ok">${icon("check")}</span><h3 class="h3">Visita agendada!</h3><p class="muted">${esc(s.nome.split(" ")[0])}, um corretor vai te encontrar no imóvel em ${Kit.fmtDay(s.day)} às ${s.time}.</p><div class="notice" style="text-align:left">${icon("info")}<span><b>Agendamento simulado.</b> Nenhuma visita foi marcada de verdade.</span></div></div>`
+      });
+      ex.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    const sim = $("[data-sim]", b);
+    if (sim) sim.addEventListener("click", () => {
+      const ex = $("[data-extra]", b);
+      ex.innerHTML = `<h3 class="h3" style="margin-bottom:12px">Simulador de financiamento</h3><div class="fgrid">
+        <div class="field"><label for="ent">Entrada: <b data-eo></b></label><input id="ent" type="range" min="20" max="80" step="5" value="30" style="height:auto;accent-color:var(--accent)"></div>
+        <div class="field"><label for="prz">Prazo</label><select id="prz"><option value="240">20 anos</option><option value="300">25 anos</option><option value="360" selected>30 anos</option><option value="420">35 anos</option></select></div></div>
+        <div class="sim-out" aria-live="polite"><span>Parcela inicial estimada</span><b data-po></b><small data-pd></small></div>
+        <p class="muted" style="font-size:12.5px;margin-top:10px">Simulação ilustrativa com juros de 10,5% ao ano pela tabela Price, sem seguros e tarifas. Não é uma proposta de crédito.</p>`;
+      const calc = () => { const pct = +$("#ent", ex).value, n = +$("#prz", ex).value; const pv = h.price * (1 - pct / 100); const i = Math.pow(1.105, 1 / 12) - 1; const pmt = pv * i / (1 - Math.pow(1 + i, -n));
+        $("[data-eo]", ex).textContent = `${pct}% (${money(h.price * pct / 100)})`; $("[data-po]", ex).textContent = money(pmt); $("[data-pd]", ex).textContent = `Valor financiado: ${money(pv)} em ${n} meses`; };
+      $("#ent", ex).addEventListener("input", calc); $("#prz", ex).addEventListener("change", calc); calc();
+      ex.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  }
+
+  const f = $("#sellForm");
+  f.innerHTML = Kit.field("nome", "Nome") + Kit.field("tel", "WhatsApp", { type: "tel" }) + Kit.field("tipo", "Tipo de imóvel", { type: "select", options: ["Casa", "Apartamento", "Cobertura", "Terreno", "Sala comercial"] }) + Kit.field("fin", "Quero", { type: "select", options: ["Vender", "Alugar"] }) + Kit.field("bairro", "Bairro", { full: true }) + `<div class="full"><button class="btn btn-block" type="submit">Solicitar avaliação</button></div>`;
+  Kit.bindMasks(f);
+  f.addEventListener("submit", (e) => { e.preventDefault(); if (!Kit.validate(f)) return; const v = Kit.formData(f); Kit.modal(`<div class="success"><span class="ok">${icon("check")}</span><h3 class="h3">Pedido recebido!</h3><p class="muted">${esc(v.nome.split(" ")[0])}, um corretor entraria em contato para avaliar seu imóvel em ${esc(v.bairro)}.</p><div class="notice" style="text-align:left">${icon("info")}<span><b>Simulação.</b> Nenhum dado foi enviado.</span></div><button class="btn btn-block" type="button" data-close>Fechar</button></div>`, { width: 460 }); f.reset(); });
+
+  setRange(); render();
+  Kit.boot({ model: "Casa Prime Imóveis", category: "Imobiliária" });
+})();
+</script>
+</body>
+</html>

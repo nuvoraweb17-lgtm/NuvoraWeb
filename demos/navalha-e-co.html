@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Navalha &amp; Co. · Barbearia | Demonstração NUVORA WEB</title>
+<meta name="description" content="Site demonstrativo de barbearia com agendamento online, escolha do barbeiro e tabela de preços. Criado pela NUVORA WEB com marca e dados fictícios.">
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#0E0C0A">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+<link rel="stylesheet" href="kit/kit.css">
+<style>
+:root{--bg:#0E0C0A;--surface:#16120E;--surface-2:#221C16;--ink:#EFE7D8;--muted:#A79C8A;--line:rgba(239,231,216,.13);--accent:#D4AE6A;--on-accent:#17120B;--accent-soft:rgba(212,174,106,.13);--nav-bg:rgba(14,12,10,.86);--font-h:"DM Serif Display",Georgia,serif;--h-weight:400;--h-spacing:0;--radius:6px;--radius-sm:6px;--btn-radius:4px}
+.brand{font-size:18px;letter-spacing:.2em;color:var(--accent)}
+.hero-split .photo{aspect-ratio:4/4.6}
+.hero h1 em{color:var(--accent)}
+.svc-list{display:grid;grid-template-columns:1fr 1fr;gap:6px 56px}
+.svc-row{display:grid;grid-template-columns:1fr auto auto;gap:16px;align-items:center;padding:18px 0;border-bottom:1px dashed var(--line)}
+.svc-row b{font-size:17px;font-weight:600}
+.svc-row small{display:block;color:var(--muted);font-size:14px}
+.svc-row .pr{font-family:var(--font-h);font-size:22px;color:var(--accent)}
+.barbers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.barber{padding:26px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);display:grid;gap:12px;align-content:start}
+.barber .avatar{width:72px;height:72px;font-size:22px;font-family:var(--font-h);font-weight:400}
+.barber h3{font-size:1.5rem}
+.barber ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.barber li{font-size:12.5px;padding:4px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+.book-wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px;align-items:start}
+.book-card{padding:28px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
+.hours{margin-top:28px;display:grid;gap:0;border-top:1px solid var(--line)}
+.hours div{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.hours div.today{color:var(--accent);font-weight:600}
+.today-slots{margin-top:26px}
+.today-slots .slots{grid-template-columns:repeat(auto-fill,minmax(70px,1fr))}
+.opt .o-side{color:var(--accent)}
+@media (max-width:900px){.svc-list{grid-template-columns:minmax(0,1fr)}.barbers{grid-template-columns:minmax(0,1fr)}.book-wrap{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.book-card{padding:18px}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#inicio">NAVALHA &amp; CO.</a>
+    <nav class="nav-links" aria-label="Menu">
+      <a href="#servicos">Serviços</a><a href="#barbeiros">Barbeiros</a><a href="#agendar">Agendar</a><a href="#galeria">Galeria</a><a href="#contato">Contato</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-sm cta-desk" href="#agendar">Agendar horário</a>
+      <button class="icon-btn burger" type="button" aria-label="Abrir menu" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="inicio">
+    <div class="wrap hero-split">
+      <div>
+        <span class="kicker">Barbearia clássica</span>
+        <h1 class="h1">Corte clássico, <em>atitude</em> moderna.</h1>
+        <p class="lead">Cortes, barba e acabamento feitos com calma, por barbeiros que conhecem o seu estilo. Escolha o profissional e o horário em menos de um minuto.</p>
+        <div class="hero-actions"><a class="btn" href="#agendar">Agendar horário</a><a class="btn btn-outline" href="#servicos">Ver serviços e preços</a></div>
+        <div class="hero-meta"><div><b>Segunda a sábado</b>das 9h às 20h</div><div><b>Hora marcada</b>sem fila de espera</div><div><b>3 barbeiros</b>especialistas</div></div>
+      </div>
+      <div data-img="photo-1702865272115-5afdbae975af" data-w="900" data-sizes="(max-width:820px) 100vw, 50vw" data-alt="Cadeira de barbeiro de couro em frente ao espelho" data-eager></div>
+    </div>
+  </section>
+
+  <section class="section alt" id="servicos">
+    <div class="wrap">
+      <div class="sec-head"><span class="kicker">Serviços e preços</span><h2 class="h2">Do corte à navalha, tudo no mesmo lugar</h2></div>
+      <div class="svc-list" id="svcList"></div>
+    </div>
+  </section>
+
+  <section class="section" id="barbeiros">
+    <div class="wrap">
+      <div class="sec-head"><span class="kicker">Nossa equipe</span><h2 class="h2">Escolha o seu barbeiro</h2><p class="lead">Cada um tem a sua especialidade. Agende direto com quem você prefere.</p></div>
+      <div class="barbers" id="barberList"></div>
+    </div>
+  </section>
+
+  <section class="section alt" id="agendar">
+    <div class="wrap book-wrap">
+      <div>
+        <span class="kicker">Agendamento online</span>
+        <h2 class="h2">Reserve seu horário</h2>
+        <p class="lead">Serviço, barbeiro, dia e horário. A confirmação chega no seu WhatsApp.</p>
+        <div class="hours" id="hours"></div>
+        <div class="today-slots"><div class="label" style="margin-bottom:10px">Horários livres hoje com qualquer barbeiro</div><div class="slots" id="todaySlots"></div></div>
+      </div>
+      <div class="book-card" id="booking"></div>
+    </div>
+  </section>
+
+  <section class="section" id="galeria">
+    <div class="wrap">
+      <div class="sec-head"><span class="kicker">Galeria</span><h2 class="h2">O ambiente</h2></div>
+      <div class="gallery" id="gallery"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot" id="contato">
+  <div class="wrap">
+    <div><b>NAVALHA &amp; CO.</b><p>Rua das Palmeiras, 120 · Centro (endereço fictício)</p><p>WhatsApp (00) 00000-0000</p></div>
+    <div><b>Horário</b><p>Segunda a sexta, 9h às 20h<br>Sábado, 9h às 18h</p></div>
+    <div><b>Links</b><ul><li><a href="#servicos">Serviços</a></li><li><a href="#agendar">Agendar</a></li><li><a href="#">Instagram</a></li></ul></div>
+    <p class="copy">© <span data-year></span> Navalha &amp; Co. · Marca fictícia para demonstração.</p>
+  </div>
+</footer>
+
+<script src="../assets/config.js"></script>
+<script src="kit/kit.js"></script>
+<script>
+(function () {
+  const { $, $$, money, esc, booking } = Kit;
+  const SERVICES = [
+    { id: "corte", name: "Corte", desc: "Tesoura ou máquina, com lavagem", dur: "40 min", price: 45 },
+    { id: "barba", name: "Barba", desc: "Toalha quente e navalha", dur: "30 min", price: 35 },
+    { id: "combo", name: "Corte e barba", desc: "O combo mais pedido", dur: "1h10", price: 70 },
+    { id: "degrade", name: "Degradê navalhado", desc: "Acabamento na navalha", dur: "50 min", price: 55 },
+    { id: "sobrancelha", name: "Sobrancelha", desc: "Limpeza na navalha", dur: "10 min", price: 15 },
+    { id: "pigmentacao", name: "Pigmentação de barba", desc: "Preenchimento de falhas", dur: "30 min", price: 40 }
+  ];
+  const BARBERS = [
+    { id: "rafael", name: "Rafael Souza", role: "Cortes clássicos e degradê", g: "linear-gradient(135deg,#D4AE6A,#7A5520)", tags: ["Degradê", "Social", "Tesoura"] },
+    { id: "diego", name: "Diego Lima", role: "Barba e navalha", g: "linear-gradient(135deg,#B9894A,#4A3018)", tags: ["Barba", "Navalha", "Pigmentação"] },
+    { id: "thiago", name: "Thiago Rocha", role: "Cortes modernos", g: "linear-gradient(135deg,#E8CF9B,#9C7236)", tags: ["Moderno", "Texturizado", "Freestyle"] }
+  ];
+  const SLOTS = ["09:00", "09:40", "10:20", "11:00", "11:40", "13:30", "14:10", "14:50", "15:30", "16:10", "16:50", "17:30", "18:10", "18:50"];
+
+  $("#svcList").innerHTML = SERVICES.map((s) => `<div class="svc-row"><div><b>${esc(s.name)}</b><small>${esc(s.desc)} · ${s.dur}</small></div><span class="pr">${money(s.price)}</span><button class="btn btn-sm btn-outline" type="button" data-svc="${s.id}">Agendar</button></div>`).join("");
+  $("#barberList").innerHTML = BARBERS.map((b) => `<article class="barber"><span class="avatar" style="--g:${b.g}">${b.name.split(" ").map((w) => w[0]).join("")}</span><h3>${esc(b.name)}</h3><p class="muted">${esc(b.role)}</p><ul>${b.tags.map((t) => `<li>${t}</li>`).join("")}</ul><button class="btn btn-sm" type="button" data-barber="${b.id}">Agendar com ${esc(b.name.split(" ")[0])}</button></article>`).join("");
+
+  const DAYS = ["Domingo", "Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado"];
+  const H = ["Fechado", "9h às 20h", "9h às 20h", "9h às 20h", "9h às 20h", "9h às 20h", "9h às 18h"];
+  const wd = new Date().getDay();
+  $("#hours").innerHTML = DAYS.map((d, i) => `<div class="${i === wd ? "today" : ""}"><span>${d}${i === wd ? " (hoje)" : ""}</span><span>${H[i]}</span></div>`).join("");
+
+  const api = booking($("#booking"), {
+    services: SERVICES, staff: BARBERS, slots: SLOTS, closed: [0], multi: true,
+    serviceTitle: "Escolha os serviços", staffTitle: "Escolha o barbeiro", staffWord: "Barbeiro",
+    successNote: "Chegue com 5 minutos de antecedência."
+  });
+
+  const todayIso = Kit.nextDays(1, [])[0].iso;
+  function todaySlots() {
+    const now = new Date(); const mins = now.getHours() * 60 + now.getMinutes();
+    const free = wd === 0 ? [] : SLOTS.filter((t) => { const [h, m] = t.split(":").map(Number); return h * 60 + m > mins + 30; }).slice(0, 8);
+    $("#todaySlots").innerHTML = free.length ? free.map((t) => `<button class="slot" type="button" data-quick="${t}">${t}</button>`).join("") : '<p class="muted">Sem horários hoje. Veja os próximos dias no agendamento.</p>';
+    $$("[data-quick]").forEach((b) => b.addEventListener("click", () => {
+      Object.assign(api.state, { services: api.state.services && api.state.services.length ? api.state.services : ["corte"], staff: "any", day: todayIso, time: b.dataset.quick });
+      api.go(2); $("#booking").scrollIntoView({ behavior: "smooth", block: "start" });
+    }));
+  }
+  todaySlots();
+
+  $$("[data-svc]").forEach((b) => b.addEventListener("click", () => { api.state.services = [b.dataset.svc]; api.go(1); document.getElementById("agendar").scrollIntoView({ behavior: "smooth" }); }));
+  $$("[data-barber]").forEach((b) => b.addEventListener("click", () => { api.state.staff = b.dataset.barber; api.go(api.state.services && api.state.services.length ? 2 : 0); document.getElementById("agendar").scrollIntoView({ behavior: "smooth" }); }));
+
+  const G = [["photo-1675599193990-33d71150902b", "Interior com parede de tijolos"], ["photo-1503951914875-452162b0f3f1", "Cliente na cadeira de barbeiro"], ["photo-1605497788044-5a32c7078486", "Barbeiro finalizando o corte"], ["photo-1600948836101-f9ffda59d250", "Cadeiras e espelhos redondos"], ["photo-1633681926022-84c23e8cb2d6", "Estações de corte"], ["photo-1773904215697-e6c21fc27ac2", "Área de lavagem"]];
+  $("#gallery").innerHTML = G.map(([id, c]) => `<button type="button" data-full="${id}" data-caption="${c}" aria-label="Ampliar: ${c}">${Kit.img(id, { w: 500, alt: c, sizes: "(max-width:640px) 50vw, 33vw" })}</button>`).join("");
+
+  Kit.boot({ model: "Navalha & Co.", category: "Barbearia" });
+})();
+</script>
+</body>
+</html>

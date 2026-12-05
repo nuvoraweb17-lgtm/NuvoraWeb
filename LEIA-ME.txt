@@ -1,0 +1,114 @@
+NUVORA WEB - SITE PRONTO PARA PUBLICAÇÃO
+=========================================
+
+ESTRUTURA
+  index.html            Site principal (HTML, CSS e JavaScript em um único arquivo)
+  assets/config.js      NÚMERO DO WHATSAPP e mensagem padrão (site e demonstrações)
+  demos/                13 sites demonstrativos navegáveis do portfólio
+  demos/kit/            Código compartilhado das demonstrações (kit.css e kit.js)
+  assets/logo.png       Logo usada no cabeçalho e no rodapé
+  assets/symbol.svg     Símbolo da logo (sem texto)
+  assets/favicon.svg    Favicon (símbolo da logo)
+  assets/favicon.ico, favicon-32.png, apple-touch-icon.png, icon-192.png, icon-512.png
+  assets/og-image.jpg   Imagem exibida ao compartilhar o link (WhatsApp, Instagram, Facebook etc.)
+  assets/fonts/         Fontes do site (Unbounded e Instrument Sans, licença SIL OFL)
+  robots.txt, sitemap.xml, site.webmanifest   SEO e instalação como app
+  _headers              Cabeçalhos de segurança e cache para a hospedagem
+
+1) CONFIGURAR O WHATSAPP (obrigatório)
+  Abra assets/config.js e troque:
+      whatsapp: "5500000000000",
+  pelo seu número com DDI + DDD + número, só dígitos. Ex.: "5547999999999".
+  Todos os botões do site, o formulário, o botão flutuante e o botão
+  "Quero um site como este" das demonstrações usam esse número.
+
+2) TROCAR A LOGO PELA OFICIAL
+  A logo atual é provisória. Para usar a sua:
+  - Salve a logo completa como assets/logo.png (fundo transparente, versão clara
+    para fundo escuro; proporção horizontal, ex.: 1120 x 208 px).
+  - Para o favicon, gere a partir do SÍMBOLO da logo: favicon.ico (16/32/48),
+    favicon-32.png, apple-touch-icon.png (180x180), icon-192.png, icon-512.png
+    e, se possível, favicon.svg. Mantenha os mesmos nomes.
+  - Se a sua logo tiver outra proporção, ajuste width/height nas duas tags
+    <img src="assets/logo.png"> do index.html.
+
+3) DOMÍNIO
+  O endereço https://www.nuvoraweb.com.br/ foi usado como exemplo.
+  Substitua pelo domínio definitivo em: index.html (canonical, og:url, og:image,
+  twitter:image e o bloco JSON-LD), robots.txt e sitemap.xml.
+
+4) PUBLICAR
+  Envie o conteúdo desta pasta (index.html na raiz) como site estático.
+  Não há etapa de build. Em hospedagens tipo "Pages": framework = Nenhum,
+  comando de build = vazio, diretório de saída = / (raiz da pasta).
+
+5) DEPOIS DE PUBLICAR
+  - Cadastre o site no Google Search Console e envie o sitemap.xml.
+  - Teste o link no WhatsApp para conferir a imagem de compartilhamento.
+
+OBSERVAÇÕES
+  - O portfólio mostra modelos DEMONSTRATIVOS com marcas fictícias. Quando tiver
+    projetos reais de clientes (com autorização), substitua ou acrescente os cards
+    na seção "PORTFÓLIO" do index.html.
+  - Textos de preço, hospedagem e prazos não prometem hospedagem vitalícia nem
+    manutenção gratuita; ajuste conforme as condições que você oferecer.
+
+FOTOS DO PORTFÓLIO
+  Os modelos demonstrativos usam fotos do Unsplash (licença gratuita, uso comercial
+  permitido, crédito não obrigatório). Elas carregam direto do Unsplash quando o
+  visitante abre o site. Para usar fotos próprias ou hospedá-las junto com o site:
+  1. Salve as imagens em assets/img/ (ex.: assets/img/barbearia.jpg).
+  2. No index.html, procure "const FOTOS" e troque cada endereço pelo caminho
+     do arquivo, ex.:  barbearia: "assets/img/barbearia.jpg",
+  Se uma foto não carregar, o bloco mostra a cor de fundo no lugar (sem ícone quebrado).
+
+  Páginas originais das fotos:
+  barbearia     https://unsplash.com/photos/BBGyxhtPpC0  (Redd Francisco)
+  barbeariaAmb  https://unsplash.com/photos/k6RsU8om2UE  (František Čaník)
+  hamburguer    https://unsplash.com/photos/j-MPEwH9LM4  (amirali mirhashemian)
+  burgerCard    https://unsplash.com/photos/gv_XRp4dUqM  (Hermes Rivera)
+  fritas        https://unsplash.com/photos/nXjvUlE8418
+  sobremesa     https://unsplash.com/photos/OMA0zY5-Vuw  (Ebru Doğan)
+  lojaArara     https://unsplash.com/photos/LxgOZ6n5-4g  (Valentino Mazzariello)
+  vestidos      https://unsplash.com/photos/N2CiCNWba-Y  (Catalin Apostol)
+  camisa        https://unsplash.com/photos/KLahqaVfkT0  (Natalia Sobolivska)
+  bolsa         https://unsplash.com/photos/2bPimrz-Lgo  (Farah Samy)
+  tenis         https://unsplash.com/photos/1NXsoyQaP5M  (Kimia Zarifi)
+  estetica      https://unsplash.com/photos/Pe9IXUuC6QU
+  obra          https://unsplash.com/photos/6CT4cYdSNaI  (Glenov Brankovic)
+  academia      https://unsplash.com/photos/w7jYaN7GqyA  (Ambitious Studio / Rick Barrett)
+
+
+VITRINE DE DEMONSTRAÇÕES (PORTFÓLIO)
+  Cada modelo é uma página própria em demos/ e pode ser aberto:
+  - na vitrine (botão "Explorar demonstração"), com opção computador/celular;
+  - em nova aba (link "Abrir em nova aba");
+  - por link direto: seusite.com.br/#demo=navalha-e-co (abre a vitrine já no modelo).
+
+  Modelos e categorias:
+  Barbearia Navalha de Ouro (externo: https://barbearia-33b80.web.app) · Barbearias, Agendamento
+  demos/navalha-e-co.html      Barbearias, Agendamento online
+  demos/aurora-moda.html       Lojas de roupas e acessórios
+  demos/sabor-da-casa.html     Restaurantes e lanchonetes
+  demos/brasa-viva.html        Pizzarias e hamburguerias, Restaurantes
+  demos/forno-di-napoli.html   Pizzarias e hamburguerias
+  demos/studio-lumi.html       Salões de beleza, Agendamento online
+  demos/iron-fit.html          Academias
+  demos/pulsefit.html          Landing pages, Academias
+  demos/clinica-vitalle.html   Clínicas e consultórios, Agendamento online
+  demos/casa-prime.html        Imobiliárias
+  demos/fixpro.html            Prestadores de serviços, Agendamento online
+  demos/casa-nordica.html      Lojas virtuais
+  demos/vertice.html           Empresas e escritórios, Sites institucionais
+
+  Todas as demonstrações usam marcas, pessoas, preços e dados fictícios.
+  Carrinhos, agendamentos, pedidos pelo WhatsApp e checkouts são simulados:
+  nada é enviado, cobrado ou armazenado (exceto o carrinho, que fica apenas
+  no navegador do visitante durante a visita). As páginas de demonstração
+  têm "noindex" para não competir com o site principal no Google.
+
+  O site da Navalha de Ouro é externo. Se o servidor dele bloquear a exibição
+  dentro de outros sites, a vitrine mostra o aviso e o visitante usa "Nova aba".
+
+  Para trocar fotos das demonstrações: os endereços das fotos estão em cada
+  arquivo de demos/ (procure por "photo-"). Fotos do Unsplash, licença gratuita.
